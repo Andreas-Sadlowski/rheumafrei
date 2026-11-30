@@ -63,6 +63,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <form class="kasten" id="ktv2-form-363501" action="https://app.klicktipp.com/api/subscriber/signin.html" method="post" accept-charset="UTF-8">
   <input type="hidden" name="apikey" value="8gpqz45f6z8z941f">
   <input type="hidden" name="fields[fieldDigit]" value="">
+  <input type="hidden" name="fields[field1005589]" value="">
+  <input type="hidden" name="fields[field1005590]" value="">
   <label for="v1">Vorname</label>
   <input id="v1" name="fields[fieldFirstName]" type="text" required placeholder="Dein Vorname" autocomplete="given-name">
   <label for="m1">E-Mail-Adresse</label>
@@ -95,6 +97,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <form class="kasten" id="ktv2-form-363501-2" action="https://app.klicktipp.com/api/subscriber/signin.html" method="post" accept-charset="UTF-8">
   <input type="hidden" name="apikey" value="8gpqz45f6z8z941f">
   <input type="hidden" name="fields[fieldDigit]" value="">
+  <input type="hidden" name="fields[field1005589]" value="">
+  <input type="hidden" name="fields[field1005590]" value="">
   <label for="v2">Vorname</label>
   <input id="v2" name="fields[fieldFirstName]" type="text" required placeholder="Dein Vorname" autocomplete="given-name">
   <label for="m2">E-Mail-Adresse</label>
@@ -140,5 +144,23 @@ document.querySelectorAll('form.kasten').forEach(function(f){
 })();
 </script>
 <script src="/herkunft.js"></script>
+<script>
+/* Kampagne und Keyword aus der Google-Anzeige mit der Eintragung nach Klick-Tipp schicken
+   (Felder "Anzeige: Kampagne" und "Anzeige: Keyword"). Ohne Anzeige bleiben beide leer. */
+(function(){
+  var formulare=document.querySelectorAll('form.kasten');
+  function ausfuellen(){
+    var h=null;
+    try{h=JSON.parse(localStorage.getItem('rf_herkunft')||'null');}catch(e){}
+    if(!h||h.s!=='google'||h.m!=='anzeige'||Date.now()-h.z>7776000000)return;
+    formulare.forEach(function(f){
+      f.querySelector('input[name="fields[field1005589]"]').value=h.c||'';
+      f.querySelector('input[name="fields[field1005590]"]').value=h.t||'';
+    });
+  }
+  ausfuellen();
+  formulare.forEach(function(f){f.addEventListener('submit',ausfuellen);});
+})();
+</script>
 </body>
 </html>
