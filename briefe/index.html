@@ -123,6 +123,7 @@ document.querySelectorAll('form.kasten').forEach(function(f){
     var n=f.querySelector('input[name="fields[fieldFirstName]"]').value.trim().slice(0,40);
     var d=/(^|\.)rheumafrei\.de$/.test(location.hostname)?'; domain=rheumafrei.de':'';
     document.cookie='rf_vorname='+encodeURIComponent(n)+'; path=/; max-age=604800; SameSite=Lax; Secure'+d;
+    document.cookie='rf_eintrag=1; path=/; max-age=1800; SameSite=Lax; Secure'+d;
   });
 });
 </script>

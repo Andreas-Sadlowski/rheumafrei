@@ -112,5 +112,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   t.textContent=t.getAttribute('data-klein');
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-667197452"></script>
+<script>
+/* Google Ads: Brief-Eintragung zählen, nur nach echtem Absenden des Formulars und nur einmal.
+   In Google Ads "sekundär": wird gezählt, Google bietet nicht darauf. */
+(function(){
+  if(!/(?:^|; )rf_eintrag=1/.test(document.cookie))return;
+  var d=/(^|\.)rheumafrei\.de$/.test(location.hostname)?'; domain=rheumafrei.de':'';
+  document.cookie='rf_eintrag=; path=/; max-age=0; SameSite=Lax; Secure'+d;
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','AW-667197452');
+  gtag('event','conversion',{send_to:'AW-667197452/7lxECKufp8IdEIzAkr4C'});
+})();
+</script>
 </body>
 </html>
