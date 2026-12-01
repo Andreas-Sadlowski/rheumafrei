@@ -42,10 +42,13 @@ h1 span{color:#c0392b}
 .fehler{color:#c0392b;font-size:.92rem;margin:10px 0 0;text-align:center}
 .zurueck{display:block;margin:14px auto 0;background:none;border:0;color:#6f8084;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer}
 [hidden]{display:none !important}
-.typ{text-align:center;font-family:'Oswald',sans-serif;font-size:1.05rem;color:#16313a;background:#e5f2f8;border-radius:8px;padding:8px 12px;margin:0 0 14px}
+.typ{text-align:center;font-family:'Oswald',sans-serif;font-size:1.05rem;color:#fff;background:#16313a;border-radius:10px;padding:14px 12px 16px;margin:0 0 18px;line-height:1.2}
+.typ b{display:block;font-size:clamp(1.7rem,6vw,2.3rem);color:#ffd84d;margin-top:4px}
 .erg h2{font-family:'Oswald',sans-serif;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.2;color:#c0392b;margin:0 0 12px;text-align:center}
 .erg h3{font-family:'Oswald',sans-serif;font-size:1.2rem;color:#16313a;margin:22px 0 6px}
 .erg p{margin:0 0 12px}
+.erg ul{margin:0 0 12px;padding-left:22px}
+.erg li{margin-bottom:8px}
 .angebot{background:#fff8e6;border:3px dashed #c0392b;border-radius:12px;padding:18px 18px 20px;margin-top:22px}
 .angebot h3{margin-top:0}
 .formular{background:#f4f7f6;border-radius:12px;padding:18px;margin-top:20px}
@@ -87,12 +90,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input type="hidden" name="fields[fieldDigit]" value="">
       <input type="hidden" name="fields[field1005589]" value="">
       <input type="hidden" name="fields[field1005590]" value="">
-      <h3 id="brieftitel" style="font-family:'Oswald',sans-serif;font-size:1.2rem;color:#16313a;margin:0 0 6px">Lies erst meine 7 Briefe</h3>
-      <p style="margin:0 0 4px">7 Tage lang jeden Tag ein Brief von mir. Kostenlos. Ich erkläre dir, woher Rheuma kommt und was du tun kannst.</p>
+      <h3 id="brieftitel" style="font-family:'Oswald',sans-serif;font-size:1.3rem;line-height:1.25;color:#16313a;margin:0 0 8px">Du willst mich erst kennenlernen?</h3>
+      <p style="margin:0 0 8px">Dann schicke ich dir 7 Tage lang jeden Tag eine E-Mail. Aus 20 Jahren Erfahrung mit Tausenden Betroffenen. Ehrlich, einfach und ohne Rätselraten:</p>
+      <ul style="margin:0 0 10px;padding-left:22px">
+        <li style="margin-bottom:6px"><b>Was wirklich funktioniert und was nicht.</b></li>
+        <li style="margin-bottom:6px"><b>Keine Angst vor deinen Medikamenten:</b> wie du sie weiter nimmst und trotzdem an den Ursachen arbeitest.</li>
+        <li style="margin-bottom:6px"><b>Was in der Naturheilkunde komplett falsch läuft:</b> was viele probieren, was nichts bringt oder sogar gefährlich ist.</li>
+      </ul>
+      <p style="margin:0 0 4px">So ersparst du dir teure Fehler. Du gehst keine Verpflichtung ein.</p>
       <input name="fields[fieldFirstName]" type="text" required placeholder="Dein Vorname" autocomplete="given-name">
       <input name="email" type="email" required placeholder="Deine E-Mail-Adresse" autocomplete="email">
-      <button type="submit" class="knopf" name="FormSubmit" value="Ja, schick mir die Briefe">Ja, schick mir die Briefe</button>
-      <p class="klein">Abmelden geht mit einem Klick.</p>
+      <button type="submit" class="knopf" name="FormSubmit" value="Ja, ich möchte deine 7 E-Mails bekommen">Ja, ich möchte deine 7 E-Mails bekommen</button>
+      <p class="klein">100 % kostenlos. Kein Spam. Abmeldung jederzeit mit einem Klick möglich.<br>Mit dem Eintragen stimmst du unserer <a href="/briefe/datenschutz">Datenschutzerklärung</a> zu.</p>
     </form>
   </div>
 
@@ -210,15 +219,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        +'<div class="angebot"><h3>Dein nächster Schritt</h3>'
        +p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Mit 30 Tagen Geld-zurück-Garantie.')
        +buch('Das Buch ansehen (39,95 €)')+'</div>'
-       +brief('Noch nicht so weit? Lies erst meine 7 Briefe');
+       +brief('Du willst mich erst kennenlernen?');
     }else if(z==='angehoeriger'){
       h='<h2>Gut, dass du für jemanden suchst.</h2>'
        +p('Oft sind es die Angehörigen, die den Weg finden. Bei Kyung war es ihr Mann. Sie hatte über 10.000 € ausgegeben und dachte schon an den Rollstuhl.')
        +p('Einem Menschen mit Rheuma kannst du die Arbeit nicht abnehmen. Aber du kannst ihm den Weg zeigen. Das Einfachste: Schenk ihm das Buch. Darin steht alles Schritt für Schritt.')
        +buch('Das Buch für ihn oder sie ansehen')
-       +brief('Oder: Lies zuerst selbst meine 7 Briefe');
+       +brief('Oder lerne mich zuerst selbst kennen');
     }else if(z==='unserioes'){
-      h='<p class="typ">Dein Typ: <b>Der Zweifler</b></p><h2>Du glaubst es nicht. Gut. Dann glaub mir kein Wort.</h2>'
+      h='<p class="typ">Dein Rheuma-Typ:<b>Der Zweifler</b></p><h2>Du glaubst es nicht. Gut. Dann glaub mir kein Wort.</h2>'
        +p('Ich werde dich nicht überreden. Du hast allen Grund, misstrauisch zu sein. Es wird viel Unfug verkauft, und Erfahrungsberichte kann jeder schreiben.')
        +p('Dein Arzt sagt, Rheuma ist unheilbar. Aus seiner Sicht stimmt das: Mit seinen Mitteln ist es nicht heilbar. Frag ihn einmal, <b>warum</b> dein Immunsystem dich angreift. Er wird sagen: „Die Ursache ist unbekannt.“ Wie kann etwas unheilbar sein, dessen Ursache man gar nicht kennt?')
        +p('Eines Tages stand ein Mann vor meiner Tür. Er hatte mein Programm gemacht, nur um zu beweisen, dass es nicht funktioniert. Er sagte: „Leider habe ich versagt. Es hat funktioniert.“')
@@ -226,7 +235,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        +p('Lies mein Buch. 30 Tage lang. Wenn du danach sagst „Das ist Unsinn“, schreibst du eine Zeile an unseren Support und bekommst dein Geld zurück. Ohne Fragen.')
        +p('Dann hast du nichts verloren. Und du weißt es ein für alle Mal, statt es nur zu vermuten.')
        +buch('Das Buch 30 Tage prüfen (39,95 €)')+'</div>'
-       +brief('Oder ganz ohne Geld: Lies erst meine 7 Briefe');
+       +brief('Oder ganz ohne Geld: Prüf mich 7 Tage lang');
     }else{
       h=kopfzeile(z)+abschnitte()+angebot(z);
     }
@@ -238,7 +247,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function kopfzeile(z){
     var t={
-      heilen:['Der Entschlossene','Ja. Dein Rheuma kann heilen.','Du bist bereit, die Ursachen zu suchen und an dir zu arbeiten. Das ist das Wichtigste überhaupt. Genau für Menschen wie dich ist mein Weg gemacht.'],
+      heilen:['Der Entschlossene','Ich habe eine gute Nachricht für dich.','Meine Erfahrung aus 20 Jahren: Man kann wirklich jedes Rheuma heilen. Leicht ist es nicht immer. Man muss bereit sein, an sich zu arbeiten. Und genau das bist du. Das ist das Wichtigste überhaupt.'],
       heilen_einfach:['Der Abwartende','Ja, dein Rheuma kann heilen. Aber nicht nebenbei.','Ich sage es dir ehrlich: Eine Abkürzung gibt es nicht. Was sich in Jahren angesammelt hat, geht nicht mit einer Pille weg. Die gute Nachricht: Der Weg ist einfacher, als du denkst. Du gehst einen Schritt nach dem anderen, zu Hause, in deinem Tempo.'],
       mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Wenn du nichts ändern willst, kann ich dir nicht helfen. Wenn du bereit bist, einen einzigen ersten Schritt zu gehen, dann schon: Es gibt Kräuter, die Nieren, Leber und Darm aufräumen.']
     }[z];
@@ -248,7 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       koennen:'Du willst wieder alles tun können, was du früher konntest. Claudia konnte kaum noch zum Bäcker laufen. Eineinhalb Jahre später spielte sie wieder Klavier und ging auf Bergtouren.',
       angst:'Du willst keine Angst mehr vor der Zukunft haben. Die Angst kommt daher, dass dir niemand sagt, warum du krank bist. Wer die Ursache kennt, hat wieder etwas in der Hand.'
     }[A.wunsch]||'';
-    return '<p class="typ">Dein Typ: <b>'+t[0]+'</b></p><h2>'+t[1]+'</h2>'+p(t[2])+(w?p(w):'');
+    return '<p class="typ">Dein Rheuma-Typ:<b>'+t[0]+'</b></p><h2>'+t[1]+'</h2>'+p(t[2])+(w?p(w):'');
   }
 
   function abschnitte(){
@@ -265,20 +274,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       stark:'Jeder Tag ist für dich ein Kampf. Ich weiß, wie das ist, wenn einem keiner helfen kann. Umso wichtiger, dass du jetzt nicht noch ein Jahr verlierst.'
     }[A.staerke]);
 
-    h+='<h3>Warum dir bisher nichts geholfen hat</h3>';
-    if(hat('probiert','nichts')){
-      h+=p('Du hast noch nichts probiert. Gut so. Dann hast du auch noch kein Geld für Dinge verbrannt, die nichts bringen. Fang gleich richtig an.');
-    }else{
-      if(hat('probiert','medikamente')){h+=p('<b>Medikamente:</b> Sie dämpfen dein Immunsystem. Die Ursache fassen sie nicht an. Darum brauchst du sie immer weiter.');}
-      if(hat('probiert','reinigung')){h+=p('<b>Darm- oder Leberreinigung:</b> 95 von 100 Reinigungen verdienen den Namen nicht. Sie leeren den Darm, lösen aber nichts. Bei einer echten Reinigung siehst du, was herauskommt.');}
-      if(hat('probiert','ernaehrung')){h+=p('<b>Ernährung:</b> Sie ist wichtig, reicht aber fast nie allein. Solange Nieren, Leber und Darm voller alter Ablagerungen sind, kommt die Entzündung wieder.');}
-      if(hat('probiert','heilpraktiker')){h+=p('<b>Heilpraktiker:</b> Vieles davon ist gut gemeint. Aber es wirkt erst richtig, wenn der Körper aufgeräumt ist.');}
-      if(hat('probiert','mittel')){h+=p('<b>Kräuter und Vitamine:</b> Einzelne Mittel sind Stückwerk. Es kommt auf die richtige Mischung und die richtige Reihenfolge an.');}
-    }
+    h+='<h3>Warum du bisher nicht weitergekommen bist</h3>'
+      +p('Weil bei dir höchstwahrscheinlich auf drei Ebenen noch etwas nicht stimmt:')
+      +'<ul>'
+      +'<li><b>Im Körper:</b> Dein Darm funktioniert noch nicht richtig. Deine Leber erfüllt ihre Aufgaben nicht. Dazu kommen die Nieren, sehr wahrscheinlich auch Schilddrüse, Nebennieren, Hypothalamus und das Lymphsystem. Und dein Blut ist nicht sauber. Der ganze Körper muss wieder funktionieren, nicht ein einzelnes Organ.</li>'
+      +'<li><b>In der Seele:</b> Es gibt Ungleichgewichte, die behoben werden müssen. Bestimmte Eigenschaften im Charakter lassen eine Heilung nicht zu.</li>'
+      +'<li><b>Im Denken:</b> Auch dort sitzen Ursachen, die beseitigt werden müssen.</li>'
+      +'</ul>';
 
     var z=A.zweifel||[],t='';
     if(z.indexOf('glaube_nicht')!==-1||z.indexOf('arzt_unheilbar')!==-1){t+=p('<b>„Rheuma ist unheilbar.“</b> Das heißt in Wahrheit: mit den Mitteln der Medizin nicht heilbar. Frag deinen Arzt, warum dein Immunsystem dich angreift. Er wird sagen: „Die Ursache ist unbekannt.“ Ich zeige dir die Ursache.');}
-    if(z.indexOf('alles_probiert')!==-1){t+=p('<b>„Ich habe schon alles probiert.“</b> Du hast nicht alles probiert. Du hast Einzelteile probiert. Das Ganze, in der richtigen Reihenfolge, hast du noch nie gemacht.');}
+    if(z.indexOf('alles_probiert')!==-1){t+=p('<b>„Ich habe schon alles probiert.“</b> Nein, hast du nicht. Wenn ich mit Menschen spreche, die „schon alles probiert“ haben, weiß ich nach fünf Minuten: Sie haben höchstens 5 bis 10 Prozent gemacht. Und selbst das falsch. In der falschen Reihenfolge. Mit Kuren und Mitteln, die nicht tun, was sie versprechen: eine „Darmreinigung“, die den Darm nicht reinigt, Leber und Nieren nur gestreichelt. Unprofessionell und falsch.');}
     if(z.indexOf('geld')!==-1){t+=p('<b>„Ich habe kein Geld dafür.“</b> Ein Vater hat 150.000 € für das Rheuma seiner Tochter ausgegeben. Nichts half. Nicht das Geld macht gesund, sondern der richtige Weg. Mein Buch kostet 39,95 €.');}
     if(z.indexOf('allein')!==-1){t+=p('<b>„Ich schaffe das nicht allein.“</b> Musst du nicht. Im Buch steht jeder Schritt. Und ich schreibe dir regelmäßig, was gerade dran ist.');}
     if(z.indexOf('vertrauen')!==-1){t+=p('<b>„Kann ich dir trauen?“</b> Gute Frage. Mein Buch gibt es in 6 Sprachen, über 40.000 Menschen haben es gelesen. Lies erst kostenlos meine Briefe und entscheide dann.');}
@@ -302,7 +308,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       h+=p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Für das Programm musst du keine Medikamente absetzen.')
         +buch('Das Buch ansehen (39,95 €)');
     }
-    h+='</div>'+brief('Noch nicht so weit? Lies erst meine 7 Briefe');
+    h+='</div>'+brief('Du willst mich erst kennenlernen?');
     return h;
   }
 
