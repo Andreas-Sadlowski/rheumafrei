@@ -140,7 +140,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var A={},nr=0;
   var el=function(i){return document.getElementById(i);};
   /* Zaehlung in Google Analytics: je Antwort ein Ereignis, z. B. rt_ziel_heilen, rt_zweifel_geld, rt_ergebnis_mittel, rt_klick_buch. rt_start = Seite gesehen. */
-  function melde(name,wert){
+  /* Vorschau: ?zeige=heilen (oder heilen_einfach, mittel, unserioes, diagnose, angehoeriger) zeigt sofort ein Ergebnis mit Beispiel-Antworten. Wird nicht gezaehlt. */
+  var VORSCHAU=/[?&]zeige=[a-z_]+/.test(location.search);
+  function melde(name,wert){if(VORSCHAU)return;
     window.dataLayer=window.dataLayer||[];
     window.dataLayer.push({event:'rheumatest',test_schritt:name,test_antwort:wert});
     if(!window.gtag){window.gtag=function(){dataLayer.push(arguments);};}
@@ -201,10 +203,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var z=A.ziel,h='';
     el('fort').style.width='100%';
     if(z==='diagnose'){
-      h='<h2>Dann ist dein erster Schritt die Diagnose.</h2>'
-       +p('Geh zum Arzt und lass dein Blut untersuchen. Erst wenn du weißt, was du hast, kannst du das Richtige tun.')
-       +p('Eines kannst du trotzdem schon heute erfahren: Rheuma fängt nicht in den Gelenken an. In meinen Briefen erkläre ich dir, woher es wirklich kommt und was du selbst tun kannst, falls sich der Verdacht bestätigt.')
-       +brief('Schick mir die 7 Briefe');
+      h='<h2>Du brauchst keine Diagnose, um anzufangen.</h2>'
+       +p('Ob dein Schmerz Rheuma heißt, Arthritis, Arthrose oder noch gar keinen Namen hat, spielt für mein Programm keine Rolle. Der Name ändert nichts an der Ursache.')
+       +p('Schmerzen in den Gelenken sind ein Warnsignal. Dein Körper sagt dir: In mir hat sich etwas angesammelt, das raus muss. Nieren, Leber und Darm kommen nicht mehr hinterher. Genau dort setzt mein Programm an.')
+       +p('Du musst nicht warten, bis dein Schmerz einen Namen hat. Je früher du anfängst, desto leichter geht es.')
+       +'<div class="angebot"><h3>Dein nächster Schritt</h3>'
+       +p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Mit 30 Tagen Geld-zurück-Garantie.')
+       +buch('Das Buch ansehen (39,95 €)')+'</div>'
+       +brief('Noch nicht so weit? Lies erst meine 7 Briefe');
     }else if(z==='angehoeriger'){
       h='<h2>Gut, dass du für jemanden suchst.</h2>'
        +p('Oft sind es die Angehörigen, die den Weg finden. Bei Kyung war es ihr Mann. Sie hatte über 10.000 € ausgegeben und dachte schon an den Rollstuhl.')
@@ -307,6 +313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   melde('start','');
   zeige();
+  if(VORSCHAU){A={ziel:/[?&]zeige=([a-z_]+)/.exec(location.search)[1],wunsch:'koennen',dauer:'5bis10',probiert:['medikamente','reinigung'],staerke:'mittel',zweifel:['arzt_unheilbar','alles_probiert']};fertig();}
 })();
 </script>
 <script type="text/javascript" src="https://scripts.cdn.klicktipp.cloud/captcha/protect.js"></script>
