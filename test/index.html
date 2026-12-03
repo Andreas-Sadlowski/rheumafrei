@@ -96,7 +96,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p style="margin:0 0 8px">Dann schicke ich dir 7 Tage lang jeden Tag eine E-Mail. Aus 20 Jahren Erfahrung mit Tausenden Betroffenen. Ehrlich, einfach und ohne Rätselraten:</p>
       <ul style="margin:0 0 10px;padding-left:22px">
         <li style="margin-bottom:6px"><b>Was wirklich funktioniert und was nicht.</b></li>
-        <li style="margin-bottom:6px"><b>Keine Angst vor deinen Medikamenten:</b> wie du sie weiter nimmst und trotzdem an den Ursachen arbeitest.</li>
+        <li style="margin-bottom:6px"><b>Du willst weg von deinen Medikamenten?</b> Womit du anfängst, damit sie Schritt für Schritt überflüssig werden.</li>
         <li style="margin-bottom:6px"><b>Was in der Naturheilkunde komplett falsch läuft:</b> was viele probieren, was nichts bringt oder sogar gefährlich ist.</li>
       </ul>
       <p style="margin:0 0 4px">So ersparst du dir teure Fehler. Du gehst keine Verpflichtung ein.</p>
@@ -230,12 +230,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el('fort').style.width='100%';
     if(z==='diagnose'){
       h='<h2>Du brauchst keine Diagnose, um anzufangen.</h2>'
-       +p('Ob dein Schmerz Rheuma heißt, Arthritis, Arthrose oder noch gar keinen Namen hat, spielt für mein Programm keine Rolle. Der Name ändert nichts an der Ursache.')
+       +p('Ob dein Schmerz Rheuma heißt, Arthritis, Polyarthritis oder noch gar keinen Namen hat, spielt für mein Programm keine Rolle. Der Name ändert nichts an der Ursache.')
        +p('Schmerzen in den Gelenken sind ein Warnsignal. Dein Körper sagt dir: In mir hat sich etwas angesammelt, das raus muss. Dein ganzer Körper kommt mit dem Aufräumen nicht mehr hinterher. Genau dort setzt mein Programm an.')
        +p('Du musst nicht warten, bis dein Schmerz einen Namen hat. Je früher du anfängst, desto leichter geht es.')
        +'<div class="angebot"><h3>Dein nächster Schritt</h3>'
        +p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Mit 30 Tagen Geld-zurück-Garantie.')
-       +buch('Das Buch ansehen (39,95 €)')+'</div>'
+       +buch('Zum Buch „Dekonstruktion im Menschen“')+'</div>'
        +brief('Du willst mich erst kennenlernen?');
     }else if(z==='angehoeriger'){
       h='<h2>Gut, dass du für jemanden suchst.</h2>'
@@ -247,11 +247,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       h='<p class="typ">Dein Rheuma-Typ:<b>Der Zweifler</b></p><h2>Du glaubst es nicht. Gut. Dann glaub mir kein Wort.</h2>'
        +p('Ich werde dich nicht überreden. Du hast allen Grund, misstrauisch zu sein. Es wird viel Unfug verkauft, und Erfahrungsberichte kann jeder schreiben.')
        +p('Dein Arzt sagt, Rheuma ist unheilbar. Aus seiner Sicht stimmt das: Mit seinen Mitteln ist es nicht heilbar. Frag ihn einmal, <b>warum</b> dein Immunsystem dich angreift. Er wird sagen: „Die Ursache ist unbekannt.“ Wie kann etwas unheilbar sein, dessen Ursache man gar nicht kennt?')
-       +p('Eines Tages stand ein Mann vor meiner Tür. Er hatte mein Programm gemacht, nur um zu beweisen, dass es nicht funktioniert. Er sagte: „Leider habe ich versagt. Es hat funktioniert.“')
+       +p('Eines Tages steht ein Mann vor meiner Tür. Er sieht mich an und sagt: „Ich habe dein Programm nur aus einem Grund gemacht. Ich wollte beweisen, dass es nicht funktioniert.“')
+       +p('Dann grinst er über das ganze Gesicht: <b>„Leider habe ich versagt. Es hat funktioniert!“</b>')
+       +p('Dieser Mann war wie du. Er glaubte mir kein Wort. Er wollte mich widerlegen. Also hat er es selbst geprüft. Mehr verlange ich von dir auch nicht.')
        +'<div class="angebot"><h3>Mach es wie er: Prüf es selbst. Ohne Risiko.</h3>'
        +p('Lies mein Buch. 30 Tage lang. Wenn du danach sagst „Das ist Unsinn“, schreibst du eine Zeile an unseren Support und bekommst dein Geld zurück. Ohne Fragen.')
        +p('Dann hast du nichts verloren. Und du weißt es ein für alle Mal, statt es nur zu vermuten.')
-       +buch('Das Buch 30 Tage prüfen (39,95 €)')+'</div>'
+       +buch('Das Buch 30 Tage prüfen')+'</div>'
        +brief('Oder ganz ohne Geld: Prüf mich 7 Tage lang');
     }else{
       h=kopfzeile(z)+abschnitte()+angebot(z);
@@ -266,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var t={
       heilen:['Der Entschlossene','Ich habe eine gute Nachricht für dich.','Meine Erfahrung aus 20 Jahren: Man kann wirklich jedes Rheuma heilen. Leicht ist es nicht immer. Man muss bereit sein, an sich zu arbeiten. Und genau das bist du. Das ist das Wichtigste überhaupt.'],
       heilen_einfach:['Der Abwartende','Ja, dein Rheuma kann heilen. Aber nicht nebenbei.','Ich sage es dir ehrlich: Eine Abkürzung gibt es nicht. Was sich in Jahren angesammelt hat, geht nicht mit einer Pille weg. Die gute Nachricht: Der Weg ist einfacher, als du denkst. Du gehst einen Schritt nach dem anderen, zu Hause, in deinem Tempo.'],
-      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, wird dein Rheuma von Jahr zu Jahr schlimmer. Bist du bereit, einen einzigen ersten Schritt zu gehen? Dann gibt es etwas für dich: Kräuter, die deinen ganzen Körper von innen aufräumen.']
+      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, wird dein Rheuma von Jahr zu Jahr schlimmer. Bist du bereit, einen einzigen ersten Schritt zu gehen? Dann gibt es etwas für dich: Kräuter, die viele für ein Wundermittel halten. Du nimmst sie einfach ein. Sie reinigen deinen ganzen Körper von innen und holen heraus, was dein Rheuma verursacht.']
     }[z];
     var w={
       medikamente:'Du willst weg von den Medikamenten. Du musst dafür nichts von heute auf morgen absetzen. Du stellst die Ursache ab. Dann werden sie Schritt für Schritt überflüssig.',
@@ -294,15 +296,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     h+='<h3>Warum dein Rheuma noch da ist</h3>'
       +p('Weil bei dir höchstwahrscheinlich auf drei Ebenen noch etwas nicht stimmt:')
       +'<ul>'
-      +'<li><b>Im Körper:</b> Dein Darm funktioniert noch nicht richtig. Deine Leber erfüllt ihre Aufgaben nicht. Dazu kommen die Nieren, sehr wahrscheinlich auch Schilddrüse, Nebennieren, Hypothalamus und das Lymphsystem. Und dein Blut ist nicht sauber. Der ganze Körper muss wieder funktionieren, nicht ein einzelnes Organ.</li>'
-      +'<li><b>In der Seele:</b> Es gibt Ungleichgewichte, die behoben werden müssen. Bestimmte Eigenschaften im Charakter lassen eine Heilung nicht zu.</li>'
-      +'<li><b>Im Denken:</b> Auch dort sitzen Ursachen, die beseitigt werden müssen.</li>'
+      +'<li><b>Im Körper:</b> Dein Darm funktioniert noch nicht richtig. Deine Leber erfüllt ihre Aufgaben nicht. Dazu kommen die Nieren, sehr wahrscheinlich auch Schilddrüse, Nebennieren, Hypothalamus und das Lymphsystem. Das Ergebnis: ein schlechtes Blutbild und schlechte Blutwerte. Der ganze Körper muss wieder funktionieren, nicht ein einzelnes Organ.</li>'
+      +'<li><b>In der Seele:</b> Es gibt Ungleichgewichte, die behoben werden müssen. Bestimmte Eigenschaften im Charakter lassen eine Heilung nicht zu. Und andere Charaktereigenschaften sind schuld am Rheuma. Das ist wissenschaftlich bewiesen.</li>'
+      +'<li><b>Im Denken:</b> Auch dort sitzen Ursachen, die beseitigt werden müssen. Angst oder ein Schreck zum Beispiel greifen sofort in dein Hormonsystem ein. Jeder einzelne Gedanke baut auf oder zerstört. Daraus wird Gesundheit oder Krankheit.</li>'
       +'</ul>';
 
     var z=A.zweifel||[],t='';
     if(z.indexOf('glaube_nicht')!==-1||z.indexOf('arzt_unheilbar')!==-1){t+=p('<b>„Rheuma ist unheilbar.“</b> Das heißt in Wahrheit: mit den Mitteln der Medizin nicht heilbar. Frag deinen Arzt, warum dein Immunsystem dich angreift. Er wird sagen: „Die Ursache ist unbekannt.“ Ich zeige dir die Ursache.');}
     if(z.indexOf('alles_probiert')!==-1){t+=p('<b>„Ich habe schon alles probiert.“</b> Nein, hast du nicht. Wenn ich mit Menschen spreche, die „schon alles probiert“ haben, weiß ich nach fünf Minuten: Sie haben höchstens 5 bis 10 Prozent gemacht. Und selbst das falsch. In der falschen Reihenfolge. Mit Kuren und Mitteln, die nicht tun, was sie versprechen: eine „Darmreinigung“, die den Darm nicht reinigt, Leber und Nieren nur gestreichelt. Unprofessionell und falsch.');}
-    if(z.indexOf('geld')!==-1){t+=p('<b>„Ich habe kein Geld für noch einen Versuch.“</b> Ein Vater hat 150.000 € für das Rheuma seiner Tochter ausgegeben. Nichts half. Nicht das Geld macht gesund, sondern der richtige Weg.'+(A.ziel==='mittel'?'':' Mein Buch kostet 39,95 €.'));}
+    if(z.indexOf('geld')!==-1){t+=p('<b>„Ich habe kein Geld für noch einen Versuch.“</b> Ein Vater hat 150.000 € für das Rheuma seiner Tochter ausgegeben. Nichts half. Nicht das Geld macht gesund, sondern der richtige Weg.');}
     if(z.indexOf('allein')!==-1){t+=p('<b>„Ich schaffe das nicht allein.“</b> Musst du nicht. '+(A.ziel==='mittel'?'':'Im Buch steht jeder Schritt. Und ')+(A.ziel==='mittel'?'Ich':'ich')+' schreibe dir regelmäßig, was gerade dran ist.');}
     if(z.indexOf('vertrauen')!==-1){t+=p('<b>„Kann ich dir trauen?“</b> Gute Frage. Mein Buch gibt es in 6 Sprachen, über 40.000 Menschen haben es gelesen. Lies erst kostenlos meine Briefe und entscheide dann.');}
     if(t){h+='<h3>Zu deinen Zweifeln</h3>'+t;}
@@ -320,10 +322,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         +'<p class="klein">In welcher Reihenfolge du sie nimmst, steht in meinem <a href="'+BUCH+'" data-k="buch">Buch</a>.</p>';
     }else if(A.wunsch==='ernaehrung'){
       h+=p('Im Buch steht, welche Lebensmittel bei Rheumakranken Schübe auslösen. Auch solche, die als gesund gelten. Und es zeigt dir den ganzen Weg.')
-        +buch('Das Buch ansehen (39,95 €)');
+        +buch('Zum Buch „Dekonstruktion im Menschen“');
     }else{
       h+=p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Für das Programm musst du keine Medikamente absetzen.')
-        +buch('Das Buch ansehen (39,95 €)');
+        +buch('Zum Buch „Dekonstruktion im Menschen“');
     }
     h+='</div>'+brief('Du willst mich erst kennenlernen?');
     return h;
