@@ -229,16 +229,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var z=A.ziel,h='';
     el('fort').style.width='100%';
     if(z==='diagnose'){
-      h='<h2>Du brauchst keine Diagnose, um anzufangen.</h2>'
+      h='<p class="typ">Dein Rheuma-Typ:<b>Der Suchende</b></p><h2>Du brauchst keine Diagnose, um anzufangen.</h2>'
        +p('Ob dein Schmerz Rheuma heißt, Arthritis, Polyarthritis oder noch gar keinen Namen hat, spielt für mein Programm keine Rolle. Der Name ändert nichts an der Ursache.')
        +p('Schmerzen in den Gelenken sind ein Warnsignal. Dein Körper sagt dir: In mir hat sich etwas angesammelt, das raus muss. Dein ganzer Körper kommt mit dem Aufräumen nicht mehr hinterher. Genau dort setzt mein Programm an.')
        +p('Du musst nicht warten, bis dein Schmerz einen Namen hat. Je früher du anfängst, desto leichter geht es.')
        +'<div class="angebot"><h3>Dein nächster Schritt</h3>'
        +p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Mit 30 Tagen Geld-zurück-Garantie.')
-       +buch('Zum Buch „Dekonstruktion im Menschen“')+'</div>'
+       +buch('Zum Buch „Dekonstruktion im Menschen“<br>Lerne, wie man Rheuma heilt')+'<p class="klein">Nachweislich das erfolgreichste Buch gegen Rheuma weltweit.</p>'+'</div>'
        +brief('Du willst mich erst kennenlernen?');
     }else if(z==='angehoeriger'){
-      h='<h2>Gut, dass du für jemanden suchst.</h2>'
+      h='<p class="typ">Dein Typ:<b>Der Helfer</b></p><h2>Gut, dass du für jemanden suchst.</h2>'
        +p('Oft sind es die Angehörigen, die den Weg finden. Bei Kyung war es ihr Mann. Sie hatte über 10.000 € ausgegeben und dachte schon an den Rollstuhl.')
        +p('Einem Menschen mit Rheuma kannst du die Arbeit nicht abnehmen. Aber du kannst ihm den Weg zeigen. Das Einfachste: Schenk ihm das Buch. Darin steht alles Schritt für Schritt.')
        +buch('Das Buch für ihn oder sie ansehen')
@@ -268,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var t={
       heilen:['Der Entschlossene','Ich habe eine gute Nachricht für dich.','Meine Erfahrung aus 20 Jahren: Man kann wirklich jedes Rheuma heilen. Leicht ist es nicht immer. Man muss bereit sein, an sich zu arbeiten. Und genau das bist du. Das ist das Wichtigste überhaupt.'],
       heilen_einfach:['Der Abwartende','Ja, dein Rheuma kann heilen. Aber nicht nebenbei.','Ich sage es dir ehrlich: Eine Abkürzung gibt es nicht. Was sich in Jahren angesammelt hat, geht nicht mit einer Pille weg. Die gute Nachricht: Der Weg ist einfacher, als du denkst. Du gehst einen Schritt nach dem anderen, zu Hause, in deinem Tempo.'],
-      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, wird dein Rheuma von Jahr zu Jahr schlimmer. Bist du bereit, einen einzigen ersten Schritt zu gehen? Dann gibt es etwas für dich: Kräuter, die viele für ein Wundermittel halten. Du nimmst sie einfach ein. Sie reinigen deinen ganzen Körper von innen und holen heraus, was dein Rheuma verursacht.']
+      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, wird dein Rheuma von Jahr zu Jahr schlimmer. Bist du bereit, einen einzigen ersten Schritt zu gehen? Dann zeige ich dir Mittel, die meine Kunden für Wundermittel halten. Nach 20 Jahren Erfahrung weiß ich: Sie wirken bei jedem. Du nimmst sie einfach ein. Sie reinigen deinen ganzen Körper von innen und holen heraus, was dein Rheuma verursacht.']
     }[z];
     var w={
       medikamente:'Du willst weg von den Medikamenten. Du musst dafür nichts von heute auf morgen absetzen. Du stellst die Ursache ab. Dann werden sie Schritt für Schritt überflüssig.',
@@ -317,15 +317,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function angebot(z){
     var h='<div class="angebot"><h3>Dein nächster Schritt</h3>';
     if(z==='mittel'){
-      h+=p('Die Kräuter, von denen ich spreche, heißen EdenGold. Ich habe sie über Jahre mit Fachleuten entwickelt. Sieh sie dir an.')
-        +'<a class="knopf" href="'+KRAEUTER+'" data-k="kraeuter">Die EdenGold Kräuter ansehen</a>'
+      h+=p('Die Mittel, von denen ich spreche, heißen EdenGold. Ich habe sie über Jahre mit Fachleuten entwickelt. Sieh sie dir an.')
+        +'<a class="knopf" href="'+KRAEUTER+'" data-k="kraeuter">Die EdenGold Mittel ansehen</a>'
         +'<p class="klein">In welcher Reihenfolge du sie nimmst, steht in meinem <a href="'+BUCH+'" data-k="buch">Buch</a>.</p>';
     }else if(A.wunsch==='ernaehrung'){
       h+=p('Im Buch steht, welche Lebensmittel bei Rheumakranken Schübe auslösen. Auch solche, die als gesund gelten. Und es zeigt dir den ganzen Weg.')
-        +buch('Zum Buch „Dekonstruktion im Menschen“');
+        +buch('Zum Buch „Dekonstruktion im Menschen“<br>Lerne, wie man Rheuma heilt')+'<p class="klein">Nachweislich das erfolgreichste Buch gegen Rheuma weltweit.</p>';
     }else{
       h+=p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Für das Programm musst du keine Medikamente absetzen.')
-        +buch('Zum Buch „Dekonstruktion im Menschen“');
+        +buch('Zum Buch „Dekonstruktion im Menschen“<br>Lerne, wie man Rheuma heilt')+'<p class="klein">Nachweislich das erfolgreichste Buch gegen Rheuma weltweit.</p>';
     }
     h+='</div>'+brief('Du willst mich erst kennenlernen?');
     return h;
