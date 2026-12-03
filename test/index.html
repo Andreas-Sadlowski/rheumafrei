@@ -214,7 +214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(z==='diagnose'){
       h='<h2>Du brauchst keine Diagnose, um anzufangen.</h2>'
        +p('Ob dein Schmerz Rheuma heißt, Arthritis, Arthrose oder noch gar keinen Namen hat, spielt für mein Programm keine Rolle. Der Name ändert nichts an der Ursache.')
-       +p('Schmerzen in den Gelenken sind ein Warnsignal. Dein Körper sagt dir: In mir hat sich etwas angesammelt, das raus muss. Nieren, Leber und Darm kommen nicht mehr hinterher. Genau dort setzt mein Programm an.')
+       +p('Schmerzen in den Gelenken sind ein Warnsignal. Dein Körper sagt dir: In mir hat sich etwas angesammelt, das raus muss. Dein ganzer Körper kommt mit dem Aufräumen nicht mehr hinterher. Genau dort setzt mein Programm an.')
        +p('Du musst nicht warten, bis dein Schmerz einen Namen hat. Je früher du anfängst, desto leichter geht es.')
        +'<div class="angebot"><h3>Dein nächster Schritt</h3>'
        +p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Mit 30 Tagen Geld-zurück-Garantie.')
@@ -249,13 +249,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var t={
       heilen:['Der Entschlossene','Ich habe eine gute Nachricht für dich.','Meine Erfahrung aus 20 Jahren: Man kann wirklich jedes Rheuma heilen. Leicht ist es nicht immer. Man muss bereit sein, an sich zu arbeiten. Und genau das bist du. Das ist das Wichtigste überhaupt.'],
       heilen_einfach:['Der Abwartende','Ja, dein Rheuma kann heilen. Aber nicht nebenbei.','Ich sage es dir ehrlich: Eine Abkürzung gibt es nicht. Was sich in Jahren angesammelt hat, geht nicht mit einer Pille weg. Die gute Nachricht: Der Weg ist einfacher, als du denkst. Du gehst einen Schritt nach dem anderen, zu Hause, in deinem Tempo.'],
-      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Wenn du nichts ändern willst, kann ich dir nicht helfen. Wenn du bereit bist, einen einzigen ersten Schritt zu gehen, dann schon: Es gibt Kräuter, die Nieren, Leber und Darm aufräumen.']
+      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, bleibt dein Rheuma, wie es ist. Wenn du bereit bist, einen einzigen ersten Schritt zu gehen, dann schon: Es gibt Kräuter, die deinen ganzen Körper von innen aufräumen.']
     }[z];
     var w={
-      medikamente:'Du willst weg von den Medikamenten. Du musst dafür nichts von heute auf morgen absetzen. Du stellst die Ursache ab. Dann braucht dein Körper sie Schritt für Schritt nicht mehr.',
-      ernaehrung:'Du willst wissen, was du essen sollst. Die Ernährung ist wichtig, aber sie ist nur ein Teil. Viele Rheumakranke essen seit Jahren vorbildlich und haben trotzdem Schmerzen. Der Grund liegt tiefer: in Nieren, Leber und Darm.',
+      medikamente:'Du willst weg von den Medikamenten. Du musst dafür nichts von heute auf morgen absetzen. Du stellst die Ursache ab. Dann werden sie Schritt für Schritt überflüssig.',
+      ernaehrung:'Du willst wissen, was du essen sollst. Die Ernährung ist wichtig, aber sie ist nur ein Teil. Viele Rheumakranke essen seit Jahren vorbildlich und haben trotzdem Schmerzen. Der Grund liegt tiefer: im ganzen Körper, in der Seele und im Denken.',
       koennen:'Du willst wieder alles tun können, was du früher konntest. Claudia konnte kaum noch zum Bäcker laufen. Eineinhalb Jahre später spielte sie wieder Klavier und ging auf Bergtouren.',
-      angst:'Du willst keine Angst mehr vor der Zukunft haben. Die Angst kommt daher, dass dir niemand sagt, warum du krank bist. Wer die Ursache kennt, hat wieder etwas in der Hand.'
+      angst:'Du willst keine Angst mehr vor der Zukunft haben. Die Angst kommt daher, dass dir niemand sagt, warum du krank bist. Wer die Ursache kennt, kann sie beseitigen und gesund werden.'
     }[A.wunsch]||'';
     return '<p class="typ">Dein Rheuma-Typ:<b>'+t[0]+'</b></p><h2>'+t[1]+'</h2>'+p(t[2])+(w?p(w):'');
   }
@@ -264,12 +264,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var h='<h3>Wo du stehst</h3>';
     h+=p({
       unter1:'Du hast Rheuma seit weniger als einem Jahr. Das ist der beste Zeitpunkt. Die Schäden an den Knochen beginnen oft in den ersten ein bis zwei Jahren. Wer jetzt handelt, erspart sich viel.',
-      '1bis5':'Du hast Rheuma seit einigen Jahren. Die Ablagerungen in deinem Körper hatten Zeit. Aber du bist früh genug dran, um es umzudrehen.',
+      '1bis5':'Du hast Rheuma seit einigen Jahren. Die Ablagerungen in deinem Körper hatten Zeit. Aber du bist früh genug dran, um dein Rheuma zu heilen.',
       '5bis10':'Du hast Rheuma seit vielen Jahren. Was sich in dieser Zeit angesammelt hat, geht nicht in zwei Wochen. Rechne mit Monaten. Es lohnt sich.',
-      ueber10:'Du hast Rheuma seit über zehn Jahren. Ich sage es dir ehrlich: Bei dir dauert es länger. Aber auch Menschen, die seit Jahrzehnten krank waren, haben es geschafft. Harry war 95.'
+      ueber10:'Du hast Rheuma seit über zehn Jahren. Ich sage es dir ehrlich: Bei dir dauert es länger. Aber auch Menschen, die seit Jahrzehnten krank waren, haben ihr Rheuma besiegt. Harry war 95.'
     }[A.dauer]);
     h+=p({
-      leicht:'Noch kommst du zurecht. Gelenkerkrankungen werden aber meist schlimmer, wenn man nichts tut. Warte nicht, bis es so weit ist.',
+      leicht:'Noch kommst du zurecht. Rheuma wird aber von Jahr zu Jahr schlimmer, wenn man nichts tut. Warte nicht, bis es so weit ist.',
       mittel:'An schlechten Tagen geht bei dir fast nichts. Das ist dein Körper, der dir sagt: So geht es nicht weiter.',
       stark:'Jeder Tag ist für dich ein Kampf. Ich weiß, wie das ist, wenn einem keiner helfen kann. Umso wichtiger, dass du jetzt nicht noch ein Jahr verlierst.'
     }[A.staerke]);
@@ -302,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         +'<a class="knopf" href="'+KRAEUTER+'" data-k="kraeuter">Die EdenGold Kräuter ansehen</a>'
         +'<a class="knopf zwei" href="'+BUCH+'" data-k="buch">Erst das Buch lesen (39,95 €)</a>';
     }else if(A.wunsch==='ernaehrung'){
-      h+=p('In meinen Briefen sage ich dir, welche Lebensmittel bei Rheumakranken Schübe auslösen. Auch solche, die als gesund gelten. Und im Buch steht der ganze Weg.')
+      h+=p('Im Buch steht, welche Lebensmittel bei Rheumakranken Schübe auslösen. Auch solche, die als gesund gelten. Und es zeigt dir den ganzen Weg.')
         +buch('Das Buch ansehen (39,95 €)');
     }else{
       h+=p('In meinem Buch „Dekonstruktion im Menschen“ steht der ganze Weg, Schritt für Schritt. 10 Schritte, die du zu Hause gehst. Für das Programm musst du keine Medikamente absetzen.')
