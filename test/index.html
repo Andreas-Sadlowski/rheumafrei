@@ -31,6 +31,7 @@ h1 span{color:#c0392b}
 .balken{height:8px;background:#e3e9e7;border-radius:4px;overflow:hidden;margin:0 0 6px}
 .balken i{display:block;height:100%;width:0;background:#2189da;transition:width .25s}
 .stand{font-size:.85rem;color:#6f8084;margin:0 0 14px;text-align:center}
+.echo{text-align:center;font-style:italic;color:#16313a;background:#fff8e6;border-radius:8px;padding:10px 12px;margin:0 0 14px}
 .frage{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.45rem;color:#16313a;margin:0 0 4px;line-height:1.25;text-align:center}
 .zusatz{font-size:.95rem;color:#5a6b6f;margin:0 0 16px;text-align:center}
 .wahl{display:grid;gap:10px}
@@ -70,13 +71,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div id="kopf">
     <h1>Welcher Rheuma-Typ <span>bist du?</span></h1>
     <p class="unter">In über 20 Jahren habe ich vier Typen von Rheumakranken kennengelernt. 6 Fragen, 1 Minute, und du weißt, welcher Typ du bist.</p>
-    <p class="von"><img src="/assets/img/andreas-sadlowski.jpg" alt="Andreas Sadlowski" width="54" height="54"><span><b>Andreas Sadlowski</b><br>arbeitet seit über 20 Jahren mit Rheumakranken</span></p>
+    <p class="von"><img src="/assets/img/andreas-sadlowski.jpg" alt="Andreas Sadlowski" width="54" height="54"><span><b>Andreas Sadlowski</b></span></p>
   </div>
 
   <div class="karte" id="karte">
     <div id="fragenteil">
       <div class="balken"><i id="fort"></i></div>
       <p class="stand" id="stand"></p>
+      <p class="echo" id="echo" hidden></p>
       <p class="frage" id="frage"></p>
       <p class="zusatz" id="zusatz"></p>
       <div class="wahl" id="wahl"></div>
@@ -100,7 +102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p style="margin:0 0 4px">So ersparst du dir teure Fehler. Du gehst keine Verpflichtung ein.</p>
       <input name="fields[fieldFirstName]" type="text" required placeholder="Dein Vorname" autocomplete="given-name">
       <input name="email" type="email" required placeholder="Deine E-Mail-Adresse" autocomplete="email">
-      <button type="submit" class="knopf" name="FormSubmit" value="Ja, ich möchte deine 7 E-Mails bekommen">Ja, ich möchte deine 7 E-Mails bekommen</button>
+      <button type="submit" class="knopf zwei" name="FormSubmit" value="Ja, ich möchte deine 7 E-Mails bekommen">Ja, ich möchte deine 7 E-Mails bekommen</button>
       <p class="klein">100 % kostenlos. Kein Spam. Abmeldung jederzeit mit einem Klick möglich.<br>Mit dem Eintragen stimmst du unserer <a href="/briefe/datenschutz">Datenschutzerklärung</a> zu.</p>
     </form>
   </div>
@@ -137,16 +139,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ['leicht','Es stört, aber ich komme zurecht'],
       ['mittel','An schlechten Tagen geht fast nichts'],
       ['stark','Jeder Tag ist ein Kampf']]},
-    {id:'zweifel',text:'Was hält dich zurück?',zusatz:'Hier kannst du mehrere anklicken.',art:'mehrere',wahl:[
+    {id:'zweifel',text:'Was hält dich davon ab, dein Rheuma zu besiegen?',zusatz:'Hier kannst du mehrere anklicken.',art:'mehrere',wahl:[
       ['glaube_nicht','Ich glaube nicht, dass man Rheuma heilen kann'],
       ['arzt_unheilbar','Mein Arzt sagt, Rheuma ist unheilbar'],
       ['alles_probiert','Ich habe schon alles probiert'],
-      ['geld','Ich habe kein Geld dafür'],
+      ['geld','Ich habe kein Geld für noch einen Versuch'],
       ['allein','Ich schaffe das nicht allein'],
       ['vertrauen','Ich weiß nicht, ob ich dir trauen kann'],
       ['nichts','Nichts. Ich will anfangen']]}
   ];
-  var A={},nr=0;
+  var A={},nr=0,ECHO='';
+  /* Ein Satz als Echo auf die letzte Antwort. Er steht ueber der naechsten Frage. */
+  var ECHOS={
+    ziel:{heilen:'Gut. Wer so denkt, hat die besten Chancen, sein Rheuma zu besiegen.',heilen_einfach:'Das verstehe ich. Niemand will noch einen Berg vor sich haben.',mittel:'Das höre ich sehr oft.'},
+    wunsch:{medikamente:'Das wünschen sich die meisten, mit denen ich spreche.',ernaehrung:'Das verstehe ich. Die meisten bekommen dazu zehn verschiedene Antworten.',koennen:'Genau das ist das Ziel. Nicht weniger.',angst:'Diese Angst kenne ich von fast allen, mit denen ich spreche.'},
+    dauer:{unter1:'Dann bist du früh dran. Das ist gut.','1bis5':'Dann hast du schon einiges hinter dir.','5bis10':'Das ist eine lange Zeit.',ueber10:'Über zehn Jahre. Dann weißt du, was Schmerzen sind.'},
+    staerke:{leicht:'Gut. Dann hat dich das Rheuma noch nicht im Griff.',mittel:'Solche Tage kennt jeder, der Rheuma hat.',stark:'Das tut mir leid. Das kostet jeden Tag viel Kraft.'}
+  };
+  function echo(id,a){
+    if(id==='probiert'){
+      if(a.indexOf('nichts')!==-1)return 'Dann fängst du ohne Umwege an. Das ist gut.';
+      return a.length>=3?'Du gibst nicht auf. Das ist das Wichtigste.':'Das haben die meisten zuerst versucht.';
+    }
+    return (ECHOS[id]&&ECHOS[id][a])||'';
+  }
   var el=function(i){return document.getElementById(i);};
   /* Zaehlung in Google Analytics: je Antwort ein Ereignis, z. B. rt_ziel_heilen, rt_zweifel_geld, rt_ergebnis_mittel, rt_klick_buch. rt_start = Seite gesehen. */
   /* Vorschau: ?zeige=heilen (oder heilen_einfach, mittel, unserioes, diagnose, angehoeriger) zeigt sofort ein Ergebnis mit Beispiel-Antworten. Wird nicht gezaehlt. */
@@ -167,6 +183,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el('frage').textContent=f.text;
     el('zusatz').textContent=f.zusatz;el('zusatz').hidden=!f.zusatz;
     el('fehler').hidden=true;
+    el('echo').textContent=ECHO;el('echo').hidden=!ECHO;
     el('weiter').hidden=f.art!=='mehrere';
     el('zurueck').hidden=nr===0;
     var w=el('wahl');w.innerHTML='';
@@ -190,7 +207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     A[f.id]=a;melde(f.id,a);
     if(b.getAttribute('data-ende')){fertig();return;}
-    nr++;zeige();
+    ECHO=echo(f.id,a);nr++;zeige();
   });
   el('weiter').addEventListener('click',function(){
     var f=FRAGEN[nr],an=[];
@@ -198,9 +215,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(!an.length){el('fehler').hidden=false;return;}
     A[f.id]=an;melde(f.id,an.join(','));
     if(nr===FRAGEN.length-1){fertig();return;}
-    nr++;zeige();
+    ECHO=echo(f.id,an);nr++;zeige();
   });
-  el('zurueck').addEventListener('click',function(){if(nr>0){nr--;zeige();}});
+  el('zurueck').addEventListener('click',function(){if(nr>0){ECHO='';nr--;zeige();}});
 
   /* ---------- Auswertung ---------- */
   var BUCH='https://www.rheumafrei.de/buch100?utm_source=rheumatest&utm_medium=ergebnis';
@@ -249,7 +266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var t={
       heilen:['Der Entschlossene','Ich habe eine gute Nachricht für dich.','Meine Erfahrung aus 20 Jahren: Man kann wirklich jedes Rheuma heilen. Leicht ist es nicht immer. Man muss bereit sein, an sich zu arbeiten. Und genau das bist du. Das ist das Wichtigste überhaupt.'],
       heilen_einfach:['Der Abwartende','Ja, dein Rheuma kann heilen. Aber nicht nebenbei.','Ich sage es dir ehrlich: Eine Abkürzung gibt es nicht. Was sich in Jahren angesammelt hat, geht nicht mit einer Pille weg. Die gute Nachricht: Der Weg ist einfacher, als du denkst. Du gehst einen Schritt nach dem anderen, zu Hause, in deinem Tempo.'],
-      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, bleibt dein Rheuma, wie es ist. Wenn du bereit bist, einen einzigen ersten Schritt zu gehen, dann schon: Es gibt Kräuter, die deinen ganzen Körper von innen aufräumen.']
+      mittel:['Der Mittel-Sucher','Ein Mittel, das die Schmerzen wegnimmt und alles andere so lässt, gibt es nicht.','Jedes Mittel, das nur den Schmerz dämpft, musst du immer weiter nehmen. Die Ursache bleibt und wird größer. Solange du nichts änderst, wird dein Rheuma von Jahr zu Jahr schlimmer. Bist du bereit, einen einzigen ersten Schritt zu gehen? Dann gibt es etwas für dich: Kräuter, die deinen ganzen Körper von innen aufräumen.']
     }[z];
     var w={
       medikamente:'Du willst weg von den Medikamenten. Du musst dafür nichts von heute auf morgen absetzen. Du stellst die Ursache ab. Dann werden sie Schritt für Schritt überflüssig.',
@@ -264,7 +281,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var h='<h3>Wo du stehst</h3>';
     h+=p({
       unter1:'Du hast Rheuma seit weniger als einem Jahr. Das ist der beste Zeitpunkt. Die Schäden an den Knochen beginnen oft in den ersten ein bis zwei Jahren. Wer jetzt handelt, erspart sich viel.',
-      '1bis5':'Du hast Rheuma seit einigen Jahren. Die Ablagerungen in deinem Körper hatten Zeit. Aber du bist früh genug dran, um dein Rheuma zu heilen.',
+      '1bis5':'Du hast Rheuma seit einigen Jahren. Die Ablagerungen in deinem Körper sind in dieser Zeit mehr geworden. Aber du bist früh genug dran, um dein Rheuma zu heilen.',
       '5bis10':'Du hast Rheuma seit vielen Jahren. Was sich in dieser Zeit angesammelt hat, geht nicht in zwei Wochen. Rechne mit Monaten. Es lohnt sich.',
       ueber10:'Du hast Rheuma seit über zehn Jahren. Ich sage es dir ehrlich: Bei dir dauert es länger. Aber auch Menschen, die seit Jahrzehnten krank waren, haben ihr Rheuma besiegt. Harry war 95.'
     }[A.dauer]);
@@ -274,7 +291,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       stark:'Jeder Tag ist für dich ein Kampf. Ich weiß, wie das ist, wenn einem keiner helfen kann. Umso wichtiger, dass du jetzt nicht noch ein Jahr verlierst.'
     }[A.staerke]);
 
-    h+='<h3>Warum du bisher nicht weitergekommen bist</h3>'
+    h+='<h3>Warum dein Rheuma noch da ist</h3>'
       +p('Weil bei dir höchstwahrscheinlich auf drei Ebenen noch etwas nicht stimmt:')
       +'<ul>'
       +'<li><b>Im Körper:</b> Dein Darm funktioniert noch nicht richtig. Deine Leber erfüllt ihre Aufgaben nicht. Dazu kommen die Nieren, sehr wahrscheinlich auch Schilddrüse, Nebennieren, Hypothalamus und das Lymphsystem. Und dein Blut ist nicht sauber. Der ganze Körper muss wieder funktionieren, nicht ein einzelnes Organ.</li>'
@@ -285,8 +302,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var z=A.zweifel||[],t='';
     if(z.indexOf('glaube_nicht')!==-1||z.indexOf('arzt_unheilbar')!==-1){t+=p('<b>„Rheuma ist unheilbar.“</b> Das heißt in Wahrheit: mit den Mitteln der Medizin nicht heilbar. Frag deinen Arzt, warum dein Immunsystem dich angreift. Er wird sagen: „Die Ursache ist unbekannt.“ Ich zeige dir die Ursache.');}
     if(z.indexOf('alles_probiert')!==-1){t+=p('<b>„Ich habe schon alles probiert.“</b> Nein, hast du nicht. Wenn ich mit Menschen spreche, die „schon alles probiert“ haben, weiß ich nach fünf Minuten: Sie haben höchstens 5 bis 10 Prozent gemacht. Und selbst das falsch. In der falschen Reihenfolge. Mit Kuren und Mitteln, die nicht tun, was sie versprechen: eine „Darmreinigung“, die den Darm nicht reinigt, Leber und Nieren nur gestreichelt. Unprofessionell und falsch.');}
-    if(z.indexOf('geld')!==-1){t+=p('<b>„Ich habe kein Geld dafür.“</b> Ein Vater hat 150.000 € für das Rheuma seiner Tochter ausgegeben. Nichts half. Nicht das Geld macht gesund, sondern der richtige Weg. Mein Buch kostet 39,95 €.');}
-    if(z.indexOf('allein')!==-1){t+=p('<b>„Ich schaffe das nicht allein.“</b> Musst du nicht. Im Buch steht jeder Schritt. Und ich schreibe dir regelmäßig, was gerade dran ist.');}
+    if(z.indexOf('geld')!==-1){t+=p('<b>„Ich habe kein Geld für noch einen Versuch.“</b> Ein Vater hat 150.000 € für das Rheuma seiner Tochter ausgegeben. Nichts half. Nicht das Geld macht gesund, sondern der richtige Weg.'+(A.ziel==='mittel'?'':' Mein Buch kostet 39,95 €.'));}
+    if(z.indexOf('allein')!==-1){t+=p('<b>„Ich schaffe das nicht allein.“</b> Musst du nicht. '+(A.ziel==='mittel'?'':'Im Buch steht jeder Schritt. Und ')+(A.ziel==='mittel'?'Ich':'ich')+' schreibe dir regelmäßig, was gerade dran ist.');}
     if(z.indexOf('vertrauen')!==-1){t+=p('<b>„Kann ich dir trauen?“</b> Gute Frage. Mein Buch gibt es in 6 Sprachen, über 40.000 Menschen haben es gelesen. Lies erst kostenlos meine Briefe und entscheide dann.');}
     if(t){h+='<h3>Zu deinen Zweifeln</h3>'+t;}
     return h;
@@ -298,9 +315,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function angebot(z){
     var h='<div class="angebot"><h3>Dein nächster Schritt</h3>';
     if(z==='mittel'){
-      h+=p('Die Kräuter, von denen ich spreche, heißen EdenGold. Ich habe sie über Jahre mit Fachleuten entwickelt. Sieh sie dir an. Und lies vorher im Buch, in welcher Reihenfolge du sie nimmst. Sonst machst du denselben Fehler wie fast alle.')
+      h+=p('Die Kräuter, von denen ich spreche, heißen EdenGold. Ich habe sie über Jahre mit Fachleuten entwickelt. Sieh sie dir an.')
         +'<a class="knopf" href="'+KRAEUTER+'" data-k="kraeuter">Die EdenGold Kräuter ansehen</a>'
-        +'<a class="knopf zwei" href="'+BUCH+'" data-k="buch">Erst das Buch lesen (39,95 €)</a>';
+        +'<p class="klein">In welcher Reihenfolge du sie nimmst, steht in meinem <a href="'+BUCH+'" data-k="buch">Buch</a>.</p>';
     }else if(A.wunsch==='ernaehrung'){
       h+=p('Im Buch steht, welche Lebensmittel bei Rheumakranken Schübe auslösen. Auch solche, die als gesund gelten. Und es zeigt dir den ganzen Weg.')
         +buch('Das Buch ansehen (39,95 €)');
