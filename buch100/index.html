@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!-- TEST BRIEF GEGEN BUCH (seit 28.11.2026): Jeder zweite Besucher aus einer Google-Anzeige geht auf /briefe.
-     Ansehen: ?weg=brief oder ?weg=buch (wird nicht gemerkt). Test beenden: diesen Block entfernen. -->
+<!-- TEST RHEUMA-TYP-TEST GEGEN BUCH (seit 3.12.2026, davor seit 28.11. Brief gegen Buch): Jeder zweite neue Besucher aus einer Google-Anzeige geht auf /test.
+     Wer frueher der Brief-Seite zugeteilt wurde, bleibt dort. Ansehen: ?weg=test, ?weg=brief oder ?weg=buch (wird nicht gemerkt). Test beenden: diesen Block entfernen. -->
 <script>(function(){
-var q=location.search,fest=/[?&]weg=(brief|buch)(&|$)/.exec(q);
+var q=location.search,fest=/[?&]weg=(brief|buch|test)(&|$)/.exec(q);
 if(!fest&&!/[?&](gclid|gbraid|wbraid)=/.test(q))return;
 var v='';
 if(fest){v=fest[1];}else{
 try{v=localStorage.getItem('rf_brieftest')||'';}catch(e){}
-if(v!=='brief'&&v!=='buch'){v=Math.random()<0.5?'brief':'buch';}
+if(v!=='brief'&&v!=='buch'&&v!=='test'){v=Math.random()<0.5?'test':'buch';}
 try{localStorage.setItem('rf_brieftest',v);}catch(e){}
 window.RF_BRIEFTEST=v;
 }
 if(v==='brief'){location.replace('/briefe'+q+location.hash);}
+if(v==='test'){location.replace('/test'+q+location.hash);}
 })();</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
