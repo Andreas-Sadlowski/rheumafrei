@@ -99,5 +99,26 @@ li{margin-bottom:8px}
   <p class="klein">Die Abbuchung erfolgt durch Digistore24.com.</p>
 </div>
 <p class="fuss"><a href="/impressum/">Impressum</a> | <a href="/datenschutz/">Datenschutz</a> | <a href="/agb/">AGBs</a></p>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-667197452"></script>
+<script>
+/* Google Ads: bezahlte Rheuma-Analyse ("Rheuma-Analyse Kauf"). Zaehlt nur, wenn der Besucher direkt von Digistore kommt, und nur einmal je Bestellung bzw. je Browser-Sitzung. */
+(function(){
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  var m=/[?&]order_id=([^&#]+)/.exec(location.search||'');
+  var bestellung=m?decodeURIComponent(m[1]):'';
+  var vonDigistore=!!bestellung||/(^|\/\/)([a-z0-9-]+\.)?(digistore24(-app)?\.com|checkout-ds24\.com)(\/|$)/i.test(document.referrer||'');
+  var merk='rf_analyse_kauf'+(bestellung?'_'+bestellung:'');
+  var schon=false;
+  try{schon=!!(bestellung?localStorage.getItem(merk):sessionStorage.getItem(merk));}catch(e){}
+  window.dataLayer.push({event:'analyse_dankeseite',analyse_von_digistore:vonDigistore});
+  if(!vonDigistore||schon)return;
+  gtag('js',new Date());
+  gtag('config','AW-667197452');
+  gtag('event','conversion',{send_to:'AW-667197452/FxxQCMz_rskdEIzAkr4C',value:490.0,currency:'EUR',transaction_id:bestellung});
+  window.dataLayer.push({event:'analyse_kauf'});
+  try{(bestellung?localStorage:sessionStorage).setItem(merk,'1');}catch(e){}
+})();
+</script>
 </body>
 </html>
