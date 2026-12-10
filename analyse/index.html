@@ -56,8 +56,25 @@ li{margin-bottom:10px}
 .call-num{display:none;font-size:1.3rem;font-weight:700;color:#0F766E;text-decoration:none}
 .gruss{margin:26px 0 0}
 .ps{margin-top:22px}
-.fuss{text-align:center;font-size:.85rem;color:#4B5563;padding:26px 18px 34px}
+.fuss{text-align:center;font-size:.85rem;color:#4B5563;padding:26px 18px 90px}
 .fuss a{color:#4B5563}
+.stimmen{display:grid;gap:14px;margin:0 0 20px}
+.stimme{background:#fff;border:1px solid #D1D5DB;border-radius:12px;padding:16px 18px}
+.stimme .sterne{color:#F59E0B;letter-spacing:2px;font-size:1.1rem}
+.stimme p{margin:4px 0 8px}
+.stimme .wer{font-size:.95rem;color:#4B5563;margin:0}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0 0 8px;border-radius:12px;overflow:hidden;cursor:pointer;background:#000}
+.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.video span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#F97316;color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-text{font-size:.95rem;color:#4B5563;text-align:center;margin:0 0 24px}
+.garantie{background:#fff;border:2px solid #0F766E;border-radius:12px;padding:16px 18px;margin:0 auto 18px;max-width:560px;text-align:left}
+.garantie p{margin:0}
+.plaetze{background:#FEF3C7;border-radius:12px;padding:14px 18px;margin:0 auto 18px;max-width:560px;text-align:left}
+.plaetze p{margin:0}
+.gruss img{display:block;width:230px;max-width:70%;margin:6px 0 2px}
+.leiste{display:none}
+@media(max-width:700px){.leiste{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #D1D5DB;padding:10px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.12);text-align:center}.leiste.an{display:block}.leiste a{display:block;background:#F97316;color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;padding:13px 10px;border-radius:12px}body{padding-bottom:0}}
 @media(max-width:560px){.experte{flex-direction:column;text-align:center}}
   </style>
 </head>
@@ -75,7 +92,7 @@ li{margin-bottom:10px}
     <p><b>Andreas Sadlowski</b> ist Europas Rheuma-Experte Nr. 1, wenn es darum geht, Rheuma an der Ursache zu packen und zu heilen. Er ist Autor von 2 Büchern. Eines davon gibt es in 6 Sprachen, über 40.000 Menschen haben es gelesen. Seit über 20 Jahren begleitet er Rheumakranke: bis zur Heilung oder bis zu einer starken Besserung. Das hat wahrscheinlich kein anderer so oft geschafft.</p>
   </div>
 
-  <p>Lieber Leser,</p>
+  <p>Liebe Leserin, lieber Leser,</p>
   <p>morgens kommst du kaum aus dem Bett. Deine Finger sind steif und geschwollen. Eine Flasche aufdrehen, ein Hemd zuknöpfen, die Treppe hinunter: Alles tut weh. Nachts weckt dich der Schmerz.</p>
   <p>Und du weißt, wie es weitergeht, wenn nichts passiert. Deine Finger werden krumm. Du bekommst immer mehr und immer stärkere Medikamente. Irgendwann kannst du nicht mehr im Garten arbeiten, nicht mehr wandern und nicht mehr mit deinen Enkeln spielen. <b>Du hast Angst vor dem Rollstuhl. Und davor, deiner Familie zur Last zu fallen.</b></p>
   <p>Vielleicht hast du schon vieles gegen dein Rheuma ausprobiert. Vielleicht sogar mehr als die meisten.</p>
@@ -97,6 +114,8 @@ li{margin-bottom:10px}
   <div class="fall">
     <p><b>Kyung, Rheuma und Fibromyalgie:</b> Sie hatte über 10.000 € ausgegeben und „alles probiert“. Sie konnte kaum noch gehen und dachte an den Rollstuhl. Türklinke, Haare kämmen, Zähne putzen: alles eine Qual. Bis ihr Mann auf meine Methode stieß. Heute sagt sie, sie ist zu 98 Prozent schmerzfrei.</p>
   </div>
+  <button type="button" class="video" data-video="_c4BD3S3wJ0" aria-label="Video mit Kyung abspielen"><img src="https://i.ytimg.com/vi/_c4BD3S3wJ0/hqdefault.jpg" alt="Kyung erzählt im Video" loading="lazy"><span>&#9654;</span></button>
+  <p class="video-text">Kyung erzählt es dir selbst. Tipp auf das Bild.</p>
 
   <h2>Deshalb sehe ich mir jetzt deinen Fall persönlich an</h2>
   <p>Mein Name ist Andreas Sadlowski. Seit über 20 Jahren arbeite ich mit Rheumakranken. Unzähligen von ihnen habe ich geholfen, ihr Rheuma zu besiegen.</p>
@@ -112,6 +131,7 @@ li{margin-bottom:10px}
     <div class="schritt"><b class="nr">Schritt 1</b><p><b>Du schickst mir, was du hast.</b> Blutwerte und Befunde, wenn du welche hast. Dazu alles, was du einnimmst und was du schon ausprobiert hast. Ich arbeite alles durch, bevor wir sprechen.</p></div>
     <div class="schritt"><b class="nr">Schritt 2</b><p><b>Gemeinsam besprechen wir in 2 Stunden deinen Fall.</b> Bei mir in Königswinter bei Bonn oder per Video. Du erfährst, was du lassen solltest. Wie du dir Tausende Euro sparst. Und wie du einfach und gezielt an die Ursache gehst.</p></div>
     <div class="schritt"><b class="nr">Schritt 3</b><p><b>Du bekommst deinen klaren Plan.</b> In ihm stecken über 20 Jahre Erfahrung mit Rheumakranken. Maßgeschneidert für dich. Du weißt, womit du anfängst und was danach kommt.</p></div>
+    <p class="mitte"><a class="knopf" href="#buchen">Ja, ich will meinen Plan</a></p>
   </div>
 
   <h2>Das weißt du nach den 2 Stunden</h2>
@@ -125,6 +145,15 @@ li{margin-bottom:10px}
     <li><b>Meine offene Meinung zu deinen Medikamenten.</b> Ich sage dir, was ich in über 20 Jahren gesehen habe. Für meinen Weg musst du sie nicht absetzen.</li>
   </ul>
   <p>Du bekommst von mir mehr als ein gutes Gefühl. <b>Du bekommst deinen Plan.</b></p>
+
+  <h2>Das sagen Menschen, die den Weg gegangen sind</h2>
+  <div class="stimmen">
+    <div class="stimme"><div class="sterne">★★★★★</div><p>„Vor mehr als einem Jahr lag ich mit stärksten Schmerzen in einer Fachklinik. Die Ärzte sagten, Rheuma sei nicht heilbar. Inzwischen bin ich geheilt! Das habe ich Ihnen und Ihrem Programm zu verdanken.“</p><p class="wer"><b>Rolf A.</b>, rheumatoide Arthritis</p></div>
+    <div class="stimme"><div class="sterne">★★★★★</div><p>„Ich möchte mich ganz herzlich bedanken. Ich muss nun keine Medikamente mehr nehmen und bin geheilt. Nach 3 Jahren fühle ich mich super. Sie haben mir das Leben gerettet. Kein Arzt dieser Welt hätte das gekonnt.“</p><p class="wer"><b>Daniela B.</b>, Schweiz</p></div>
+    <div class="stimme"><div class="sterne">★★★★★</div><p>„Ich hatte 6 Jahre lang starkes Rheuma. Meine Gelenkschmerzen und starken Schwellungen, besonders an den Füßen, sind verschwunden, und ich kann mich endlich wieder frei und wie ein junger Mensch fühlen. Die schlaflosen Nächte sind Vergangenheit. Vielen Dank!“</p><p class="wer"><b>Alexander W.</b>, Lohmar, 6 Jahre Rheuma</p></div>
+    <div class="stimme"><div class="sterne">★★★★★</div><p>„Ich will Ihnen noch mal schreiben, dass ich dank Ihnen nach 4 Jahren keine Probleme mehr mit Rheuma habe. Und nicht nur das: Ich fühle mich 20 Jahre jünger. Es hat alles funktioniert, wie Sie beschrieben haben. DANKE!“</p><p class="wer"><b>Mira Dopczynska</b>, Rheuma</p></div>
+  </div>
+  <p>Du musst mir das nicht einfach glauben. Such selbst bei Google und bei YouTube nach „Andreas Sadlowski Erfahrungsberichte“. Du findest dort viele Menschen, die von sich erzählen.</p>
 
   <h2>Das fragst du dich vielleicht</h2>
   <p class="frage"><b>„Ich habe schon so viel Geld ausgegeben.“</b><br>Genau deshalb. Die meisten, die zu uns kommen, haben 10.000 oder 20.000 € ausgegeben und sind keinen Schritt weitergekommen. Keiner ist an die Ursache gegangen. Mit der Analyse hört das auf. Sie ist dein Sparpaket.</p>
@@ -151,6 +180,8 @@ li{margin-bottom:10px}
     </ul>
     <p><b>So bekommst du deine Analyse:</b> Wir besprechen deinen Fall 2 Stunden lang, live per Video am Computer oder Handy. Den Link bekommst du per E-Mail. Wenn du lieber zu mir kommst, sprechen wir ohne Aufpreis bei mir vor Ort in Königswinter bei Bonn. Du wählst das, wenn du deinen Termin buchst. Deinen Plan bekommst du am Ende des Gesprächs. Es kommt nichts mit der Post, und du musst nichts herunterladen.</p>
     <p><b>Die 490 € sind dein Sparpaket.</b> Rechne nach, was du jeden Monat für Kapseln und Pulver ausgibst, die dich nicht heilen. Nach der Analyse weißt du, was du lassen kannst. Du hörst auf, Tausende Euro wegzuwerfen.</p>
+    <div class="garantie"><p><b>Meine Garantie:</b> Wenn du nach den 2 Stunden nicht genau weißt, was du tun musst, bekommst du dein Geld zurück. Jeden Cent.</p></div>
+    <div class="plaetze"><p><b>Nur 5 Plätze pro Woche.</b> Ich mache jede Analyse selbst. Deshalb nehmen wir nur 5 Kunden pro Woche an. Die Plätze sind schnell vergeben. Im Moment sind nur noch wenige frei.</p></div>
     <p class="preis">490 €</p>
     <p class="preis-klein">einmalig, inklusive Mehrwertsteuer</p>
     <a class="knopf" href="https://www.digistore24.com/product/787905">Ja, ich will meine Rheuma-Analyse</a>
@@ -164,10 +195,11 @@ li{margin-bottom:10px}
     <a class="call-num" href="tel:+491626281837" data-callnum>+49 162 6281837</a>
   </div>
 
-  <p class="gruss">Herzliche Grüße<br><b>Andreas Sadlowski</b></p>
+  <p class="gruss">Herzliche Grüße<img src="/assets/img/unterschrift-andreas-sadlowski.png" alt="Unterschrift Andreas Sadlowski"><b>Andreas Sadlowski</b></p>
 
-  <p class="ps"><b>P.S.</b> Nach 2 Stunden weißt du, warum dir bisher nichts geholfen hat. Und du bekommst deinen eigenen Plan, mit dem du dein Rheuma an der Ursache besiegst. <a href="#buchen">Hier buchst du deine Rheuma-Analyse.</a></p>
+  <p class="ps"><b>P.S.</b> Nach 2 Stunden weißt du, warum dir bisher nichts geholfen hat. Und du bekommst deinen eigenen Plan, mit dem du dein Rheuma an der Ursache besiegst. <a href="#buchen">Hier buchst du deine Rheuma-Analyse.</a> Wir nehmen nur 5 Kunden pro Woche an.</p>
 </div>
+<div class="leiste" id="leiste"><a href="#buchen">Ja, ich will meinen Plan</a></div>
 <p class="fuss"><a href="/impressum/">Impressum</a> | <a href="/datenschutz/">Datenschutz</a> | <a href="/agb/">AGBs</a></p>
 <script>
 document.addEventListener('click',function(e){
@@ -175,6 +207,18 @@ document.addEventListener('click',function(e){
   var n=b.parentNode.querySelector('[data-callnum]');
   if(n){n.style.display='inline-block';b.style.display='none';(window.dataLayer=window.dataLayer||[]).push({event:'phone_click'});}
 });
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var v=e.target.closest('[data-video]');if(!v)return;
+  v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.getAttribute('data-video')+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+  (window.dataLayer=window.dataLayer||[]).push({event:'analyse_video'});
+});
+(function(){
+  var l=document.getElementById('leiste'),b=document.getElementById('buchen');if(!l||!b)return;
+  function p(){var r=b.getBoundingClientRect();var imBild=r.top<window.innerHeight&&r.bottom>0;l.classList.toggle('an',window.scrollY>500&&!imBild);}
+  window.addEventListener('scroll',p,{passive:true});p();
+})();
 </script>
 <script src="/herkunft.js"></script>
 </body>
