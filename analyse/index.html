@@ -1,14 +1,31 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta charset="UTF-8">
+<script>
+/* A/B-Test Analyse-Seite (ab 12/2026): Jeder Besucher bekommt einmal zufaellig A (diese Seite, Gutschein ANALYSE67A)
+   oder B (/analyse-b/, Gutschein ANALYSE67B) und behaelt sie. Zum Ansehen: ?v=a oder ?v=b.
+   Auswertung in Digistore ueber die Spalte Gutscheincode. */
+(function(){
+  var v='',m=/[?&]v=([ab])\b/i.exec(location.search);
+  try{v=localStorage.getItem('rf_analyse_v')||'';}catch(e){}
+  if(m)v=m[1].toUpperCase();
+  if(v!=='A'&&v!=='B')v=Math.random()<0.5?'A':'B';
+  try{localStorage.setItem('rf_analyse_v',v);}catch(e){}
+  if(v==='B'){window.rfWeiter=true;location.replace('/analyse-b/'+location.search+location.hash);return;}
+  window.rfAnalyseV='A';
+  (window.dataLayer=window.dataLayer||[]).push({event:'analyse_variante',analyse_variante:'A'});
+  window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+  window.clarity('set','analyse_variante','A');
+})();
+</script>
 <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <script>if(!window.rfWeiter)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-N94TMQSZ');</script>
   <!-- End Google Tag Manager -->
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Persönliche Rheuma-Analyse mit Andreas Sadlowski</title>
   <meta name="robots" content="noindex, nofollow">
@@ -84,7 +101,7 @@ li{margin-bottom:10px}
 <div class="blatt">
 
   <p class="vorzeile">An alle mit Rheuma, die schon vieles versucht haben und immer noch Schmerzen haben:</p>
-  <h1><span class="h1a">„Lass Dein Rheuma Von Europas Rheuma-Experten Nr. 1 Persönlich Analysieren Und Hol Dir Deinen Persönlichen Plan:</span><span class="h1b">Nach 2 Stunden Weißt Du Genau, Was Du Tun Musst, Um Gesund Zu Werden.“</span></h1>
+  <h1><span class="h1a">„Lass Dein Rheuma Von Europas Rheuma-Experten Nr. 1 Persönlich Analysieren Und Hol Dir Deinen Persönlichen Plan:</span><span class="h1b">Nach Unserem Gespräch Weißt Du Genau, Was Du Tun Musst, Um Gesund Zu Werden.“</span></h1>
   <p class="unter">Vor Ort in Königswinter bei Bonn oder per Video.</p>
 
   <div class="experte">
@@ -127,12 +144,12 @@ li{margin-bottom:10px}
     <h2>So erstellen wir deinen persönlichen Plan, der hilft</h2>
     <p>Mit diesem Plan sparst du dir Tausende Euro und 20 Jahre Lehrgeld. Du tust sofort das Richtige. Und das für so wenig Geld wie möglich. Wir passen den Plan an deinen Geldbeutel und an deine Möglichkeiten an.</p>
     <div class="schritt"><b class="nr">Schritt 1</b><p><b>Du schickst mir, was du hast.</b> Blutwerte und Befunde, wenn du welche hast. Dazu alles, was du einnimmst und was du schon ausprobiert hast. Ich arbeite alles durch, bevor wir sprechen.</p></div>
-    <div class="schritt"><b class="nr">Schritt 2</b><p><b>Gemeinsam besprechen wir in 2 Stunden deinen Fall.</b> Bei mir in Königswinter bei Bonn oder per Video. Du erfährst, was du lassen solltest. Wie du dir Tausende Euro sparst. Und wie du einfach und gezielt an die Ursache gehst.</p></div>
+    <div class="schritt"><b class="nr">Schritt 2</b><p><b>Gemeinsam besprechen wir deinen Fall.</b> Bei mir in Königswinter bei Bonn oder per Video. Du erfährst, was du lassen solltest. Wie du dir Tausende Euro sparst. Und wie du einfach und gezielt an die Ursache gehst.</p></div>
     <div class="schritt"><b class="nr">Schritt 3</b><p><b>Du bekommst deinen klaren Plan.</b> In ihm stecken über 20 Jahre Erfahrung mit Rheumakranken. Maßgeschneidert für dich. Du weißt, womit du anfängst und was danach kommt.</p></div>
     <p class="mitte"><a class="knopf" href="#buchen">Ja, ich will meinen Plan</a></p>
   </div>
 
-  <h2>Das weißt du nach den 2 Stunden</h2>
+  <h2>Das weißt du nach unserem Gespräch</h2>
   <ul>
     <li><b>Warum dir bisher nichts geholfen hat.</b> Und an welcher Stelle deine Versuche gescheitert sind.</li>
     <li><b>Was deine Blutwerte über deine Organe verraten.</b> Und was dir dazu noch keiner gesagt hat.</li>
@@ -173,16 +190,16 @@ li{margin-bottom:10px}
     <h2>Deine Persönliche Rheuma-Analyse</h2>
     <ul>
       <li>Ich arbeite deine Unterlagen vor dem Gespräch durch</li>
-      <li>Gemeinsam besprechen wir in 2 Stunden deinen Fall, vor Ort in Königswinter oder per Video</li>
+      <li>Gemeinsam besprechen wir deinen Fall, vor Ort in Königswinter oder per Video</li>
       <li>Dein klarer Plan, maßgeschneidert für dich</li>
       <li>Passend zu deinem Geldbeutel: Du bekommst einen Plan, den du dir leisten kannst</li>
     </ul>
-    <p><b>So bekommst du deine Analyse:</b> Wir besprechen deinen Fall 2 Stunden lang bei mir vor Ort in Königswinter bei Bonn. Wenn du nicht kommen kannst, sprechen wir ohne Aufpreis live per Video. Handy, PC oder Laptop: Alles geht. Du wählst das, wenn du deinen Termin buchst. Deinen Plan bekommst du am Ende des Gesprächs.</p>
-    <p><b>Die 490 € sind dein Sparpaket.</b> Rechne nach, was du jeden Monat für Kapseln und Pulver ausgibst, die dich nicht heilen. Nach der Analyse weißt du, was du lassen kannst. Du hörst auf, Tausende Euro wegzuwerfen.</p>
+    <p><b>So bekommst du deine Analyse:</b> Wir besprechen deinen Fall bei mir vor Ort in Königswinter bei Bonn. Wenn du nicht kommen kannst, sprechen wir ohne Aufpreis live per Video. Handy, PC oder Laptop: Alles geht. Du wählst das, wenn du deinen Termin buchst. Deinen Plan bekommst du am Ende des Gesprächs.</p>
+    <p><b>Die 67 € sind dein Sparpaket.</b> Rechne nach, was du jeden Monat für Kapseln und Pulver ausgibst, die dich nicht heilen. Nach der Analyse weißt du, was du lassen kannst. Du hörst auf, Tausende Euro wegzuwerfen.</p>
     <div class="plaetze"><p><b>Nur 5 Plätze pro Woche.</b> Ich mache jede Analyse selbst. Deshalb nehmen wir nur 5 Kunden pro Woche an. Die Plätze sind schnell vergeben. Im Moment sind nur noch wenige frei.</p></div>
-    <p class="preis">490 €</p>
+    <p class="preis">67 €</p>
     <p class="preis-klein">einmalig, inklusive Mehrwertsteuer</p>
-    <a class="knopf" href="https://www.digistore24.com/product/787905">Ja, ich will meine Rheuma-Analyse</a>
+    <a class="knopf" data-kauf href="https://www.digistore24.com/product/787905?voucher=ANALYSE67A">Ja, ich will meine Rheuma-Analyse</a>
     <p class="preis-klein">Gleich nach der Bestellung wählst du deinen Termin und schickst mir deine Unterlagen.</p>
   </div>
 
@@ -195,7 +212,7 @@ li{margin-bottom:10px}
 
   <p class="gruss">Herzliche Grüße<img src="/assets/img/unterschrift-andreas-sadlowski.png" alt="Unterschrift Andreas Sadlowski"><b>Andreas Sadlowski</b></p>
 
-  <p class="ps"><b>P.S.</b> Nach 2 Stunden weißt du, warum dir bisher nichts geholfen hat. Und du bekommst deinen eigenen Plan, mit dem du dein Rheuma an der Ursache besiegst. <a href="#buchen">Hier buchst du deine Rheuma-Analyse.</a> Wir nehmen nur 5 Kunden pro Woche an.</p>
+  <p class="ps"><b>P.S.</b> Nach unserem Gespräch weißt du, warum dir bisher nichts geholfen hat. Und du bekommst deinen eigenen Plan, mit dem du dein Rheuma an der Ursache besiegst. <a href="#buchen">Hier buchst du deine Rheuma-Analyse.</a> Wir nehmen nur 5 Kunden pro Woche an.</p>
 </div>
 <div class="leiste" id="leiste"><a href="#buchen">Ja, ich will meinen Plan</a></div>
 <p class="fuss"><a href="/impressum/">Impressum</a> | <a href="/datenschutz/">Datenschutz</a> | <a href="/agb/">AGBs</a></p>
