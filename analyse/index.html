@@ -12,7 +12,7 @@
   if(m)v=m[1].toUpperCase();
   if(v!=='A'&&v!=='B')v=Math.random()<0.5?'A':'B';
   try{localStorage.setItem('rf_analyse_v',v);}catch(e){}
-  if(v==='B'){window.rfWeiter=true;location.replace('/analyse-b/'+location.search+location.hash);return;}
+  if(v==='B'){window.rfWeiter=true;location.replace('/analyse-b'+location.search+location.hash);return;}
   window.rfAnalyseV='A';
   (window.dataLayer=window.dataLayer||[]).push({event:'analyse_variante',analyse_variante:'A'});
   window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
