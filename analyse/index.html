@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <script>
-/* A/B-Test Analyse-Seite (ab 12/2026): Jeder Besucher bekommt einmal zufaellig A (diese Seite, Gutschein ANALYSE67A)
-   oder B (/analyse-b/, Gutschein ANALYSE67B) und behaelt sie. Zum Ansehen: ?v=a oder ?v=b.
-   Auswertung in Digistore ueber die Spalte Gutscheincode. */
+/* A/B-Test Analyse-Seite (ab 12/2026): Jeder Besucher bekommt einmal zufaellig A (diese Seite, Trackingkey analyse-a)
+   oder B (/analyse-b/, Trackingkey analyse-b) und behaelt sie. Zum Ansehen: ?v=a oder ?v=b.
+   Auswertung in Digistore ueber den Trackingkey (ds24tr). */
 (function(){
   var v='',m=/[?&]v=([ab])\b/i.exec(location.search);
   try{v=localStorage.getItem('rf_analyse_v')||'';}catch(e){}
@@ -199,7 +199,7 @@ li{margin-bottom:10px}
     <div class="plaetze"><p><b>Nur 5 Plätze pro Woche.</b> Ich mache jede Analyse selbst. Deshalb nehmen wir nur 5 Kunden pro Woche an. Die Plätze sind schnell vergeben. Im Moment sind nur noch wenige frei.</p></div>
     <p class="preis">67 €</p>
     <p class="preis-klein">einmalig, inklusive Mehrwertsteuer</p>
-    <a class="knopf" data-kauf href="https://www.digistore24.com/product/787905?voucher=ANALYSE67A">Ja, ich will meine Rheuma-Analyse</a>
+    <a class="knopf" data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Ja, ich will meine Rheuma-Analyse</a>
     <p class="preis-klein">Gleich nach der Bestellung wählst du deinen Termin und schickst mir deine Unterlagen.</p>
   </div>
 
