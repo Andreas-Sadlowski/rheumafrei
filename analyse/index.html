@@ -88,6 +88,9 @@ li{margin-bottom:10px}
 .wofuer{font-size:1.15rem;font-weight:600;color:#0F766E;margin:0 0 14px}
 .buchbild{margin:0 0 20px}
 .buchbild img{display:block;width:100%;height:auto;border-radius:12px}
+.buchbild .video{border-radius:12px}
+.buchbild .video img{aspect-ratio:4/3;border-radius:0}
+.clip{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;background:#000}
 .buchbild figcaption{font-size:.95rem;line-height:1.45;color:#4B5563;margin:8px 0 0}
 .frage1{font-size:1.2rem;color:#0F766E;margin:0 0 8px}
 .stimme p{margin:4px 0 8px}
@@ -252,7 +255,7 @@ sup a{color:#0F766E;text-decoration:none}
   <h2>Warum dir dein Rheumatologe das nicht sagt</h2>
   <p>„Die Ursache kennt man nicht.“ Hast du diesen Satz auch gehört?</p>
   <p>Dein Rheumatologe lügt dich nicht an. Er sagt dir, was er gelernt hat.</p>
-  <figure class="buchbild"><img src="/assets/img/pruefungsbuch-rheumatologie.jpg" width="880" height="660" loading="lazy" alt="Andreas Sadlowski hält das Prüfungsbuch „Interdisziplinäre klinische Rheumatologie“ in der Hand"><figcaption>Ich mit einem Prüfungsbuch für Rheumatologen: dreieinhalb Kilo, 1.217 Seiten.</figcaption></figure>
+  <figure class="buchbild"><button type="button" class="video" data-clip="/assets/video/pruefungsbuch.mp4" data-name="Pruefungsbuch" aria-label="Video abspielen: Andreas Sadlowski zeigt das Prüfungsbuch"><img src="/assets/img/pruefungsbuch-rheumatologie.jpg" width="880" height="660" loading="lazy" alt="Andreas Sadlowski hält das Prüfungsbuch „Interdisziplinäre klinische Rheumatologie“ in der Hand"><span class="los">&#9654;&nbsp;30 Sekunden ansehen</span></button><figcaption>Ich mit einem Prüfungsbuch für Rheumatologen: dreieinhalb Kilo, 1.217 Seiten.</figcaption></figure>
   <p>Mit so einem Buch bereiten sich Ärzte auf die Prüfung zum Rheumatologen vor. Im Teil über die Behandlung stehen 58 Seiten über Medikamente. Über die Seele sind es ganze zwei. Und über Nieren, Leber, Darm oder Zähne gibt es dort kein einziges Kapitel.<sup><a href="#quellen">9</a></sup></p>
   <p>Genau so sieht dann auch die Behandlung aus. Erst das eine Medikament. Hilft es nicht, kommt das nächste. Und dann wieder das nächste. Und deine Gelenke sind immer noch entzündet.</p>
   <p>Alle schauen auf deine Werte. Aber wer fragt nach dir?</p>
@@ -424,6 +427,14 @@ sup a{color:#0F766E;text-decoration:none}
 document.addEventListener('click',function(e){
   if(!e.target.closest)return;
   if(e.target.closest('[data-tel]'))(window.dataLayer=window.dataLayer||[]).push({event:'phone_click'});
+  // kurzer Ausschnitt von der eigenen Seite, ohne YouTube, laedt erst beim Tippen
+  var c=e.target.closest('[data-clip]');
+  if(c){
+    var f=document.createElement('video'),p;f.className='clip';f.controls=true;f.playsInline=true;f.setAttribute('playsinline','');
+    f.poster=c.querySelector('img').src;f.src=c.getAttribute('data-clip');c.parentNode.replaceChild(f,c);
+    p=f.play();if(p&&p.catch)p.catch(function(){});
+    (window.dataLayer=window.dataLayer||[]).push({event:'analyse_video',analyse_video:c.getAttribute('data-name')});return;
+  }
   // Video erst nach dem Tippen von YouTube laden, der Leser bleibt auf der Seite
   var v=e.target.closest('[data-video]');if(!v)return;
   var d=document.createElement('div'),k=v.closest('.stimme');d.className='spieler';
