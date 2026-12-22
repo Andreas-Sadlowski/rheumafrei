@@ -38,8 +38,9 @@ p{margin:0 0 14px}
 .tag{padding:4px 0 12px;border-bottom:1px solid #E5EDEB;margin-bottom:12px}
 .tag:last-of-type{border-bottom:0}
 .tagname{font-weight:700;margin:0 0 8px}
-.zeiten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(min-width:560px){.zeiten{grid-template-columns:repeat(6,1fr)}}
+.zeiten{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.zeiten{grid-template-columns:repeat(4,1fr)}}
+.knapp{background:#FFF7ED;border:1px solid #FDBA74;color:#7C2D12;border-radius:10px;padding:10px 12px;margin:0 0 14px;text-align:center;line-height:1.45}
 .zeit{font:inherit;font-size:1.05rem;font-weight:600;min-height:50px;border:2px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;cursor:pointer}
 .zeit:hover,.zeit:focus-visible{background:#E6F4F1}
 .mehr{font:inherit;font-weight:600;width:100%;min-height:50px;margin:0 0 14px;border:2px dashed #0F766E;border-radius:10px;background:#fff;color:#0F766E;cursor:pointer}
@@ -126,6 +127,23 @@ p{margin:0 0 14px}
   function tagName(tag){var d=datum(tag);return TAGE[d.getUTCDay()]+', '+d.getUTCDate()+'. '+MONATE[d.getUTCMonth()];}
   function uhr(z){return z.slice(3)==='00'?(+z.slice(0,2))+' Uhr':z+' Uhr';}
   function el(tag,klasse,text){var e=document.createElement(tag);if(klasse)e.className=klasse;if(text!=null)e.textContent=text;return e;}
+
+  /* Knappheit mit echten Zahlen: freie Zeiten in dieser und in der nächsten Woche (Montag bis Sonntag, deutsche Zeit) */
+  function heute(){
+    try{var t={};new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'})
+      .formatToParts(new Date()).forEach(function(x){t[x.type]=x.value;});return t.year+'-'+t.month+'-'+t.day;}
+    catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  }
+  function montag(tag){var d=datum(tag);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);}
+  function knapp(tage){
+    var diese=montag(heute()), naechste=new Date(datum(diese).getTime()+7*86400000).toISOString().slice(0,10), jetzt=0, dann=0;
+    tage.forEach(function(t){var m=montag(t.tag);if(m===diese)jetzt+=t.zeiten.length;else if(m===naechste)dann+=t.zeiten.length;});
+    var p=el('p','knapp');
+    p.appendChild(el('b',null,'Höchstens 10 Analysen pro Woche.'));
+    var rest=jetzt>0?' Diese Woche noch '+jetzt+' frei.':dann>0?' Diese Woche nichts mehr frei. Nächste Woche noch '+dann+' frei.':'';
+    if(rest)p.appendChild(document.createTextNode(rest));
+    return p;
+  }
   function push(o){(window.dataLayer=window.dataLayer||[]).push(o);}
   /* Gewaehlten Termin merken: als Cookie fuer rheumafrei.de und www.rheumafrei.de (Digistore leitet nach der Zahlung
      auf www weiter, die Seite kann aber ohne www aufgerufen sein), dazu im localStorage. Die Danke-Seite liest beides. */
@@ -169,6 +187,7 @@ p{margin:0 0 14px}
       box.appendChild(p);return;
     }
     var mehr=null;
+    box.appendChild(knapp(tage));
     tage.forEach(function(t,i){
       var d=el('div','tag');
       d.appendChild(el('p','tagname',tagName(t.tag)));

@@ -22,10 +22,10 @@
 var EINSTELLUNGEN = {
   produktId: '787905',            // Digistore: Persönliche Rheuma-Analyse
   dauerMinuten: 60,
-  startzeiten: ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00'],
+  startzeiten: ['10:00', '16:30'], // 2 Zeiten pro Tag = höchstens 10 pro Woche, wie auf Seite A versprochen (22.12.2026)
   wochentage: [1, 2, 3, 4, 5],    // 1 = Montag ... 5 = Freitag
   vorlaufStunden: 48,             // frühestens 2 Tage ab jetzt
-  tageVoraus: 21,                 // höchstens 3 Wochen im Voraus
+  tageVoraus: 14,                 // höchstens 2 Wochen im Voraus
   gesperrt: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'],
   haltenMinuten: 120,             // so lange bleibt eine gewählte Zeit ohne Zahlung frei gehalten
   maxOffen: 40,                   // Schutz vor Unfug: höchstens so viele offene Reservierungen
@@ -125,7 +125,7 @@ function freieZeiten_() {
 }
 
 /* Alle Zeiten nach den Regeln oben, ohne Blick in den Kalender.
-   Wie die Google-Buchungsseite: frühestens 48 Stunden ab jetzt, höchstens bis zum Ende des Tages in 21 Tagen. */
+   Frühestens 48 Stunden ab jetzt, höchstens bis zum Ende des Tages in tageVoraus Tagen (so zählt auch die Google-Buchungsseite). */
 function moeglicheZeiten_(jetzt) {
   var E = EINSTELLUNGEN;
   var frueh = jetzt.getTime() + E.vorlaufStunden * 3600000;
