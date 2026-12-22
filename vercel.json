@@ -28,5 +28,10 @@
       "destination": "/analyse",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/termin.js": {
+      "maxDuration": 30
+    }
+  }
 }

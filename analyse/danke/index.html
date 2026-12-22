@@ -40,6 +40,8 @@ li{margin-bottom:8px}
 .knopf{display:inline-block;background:#F97316;color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;padding:14px 28px;border-radius:14px;margin:0 0 16px}
 .knopf:hover{background:#EA580C}
 .hinweis{font-size:.9rem;color:#4B5563;text-align:center}
+.termin-gross{font-size:1.3rem;font-weight:700;color:#0F766E;margin:0 0 8px}
+[hidden]{display:none!important}
 .hinweis a{color:#115E59}
 .klein{font-size:.9rem;color:#4B5563}
 .fuss{text-align:center;font-size:.85rem;color:#4B5563;padding:26px 18px 34px}
@@ -57,6 +59,15 @@ li{margin-bottom:8px}
     <p>Du hast die richtige Entscheidung getroffen. Zum ersten Mal sieht sich jemand alles zusammen an.</p>
   </div>
 
+  <div class="kasten" id="dein-termin" hidden>
+    <div class="titel"><b class="nr">&#10003;</b><h2>Dein Termin</h2></div>
+    <div class="innen">
+      <p class="termin-gross" id="termin-wann"></p>
+      <p id="termin-wie"></p>
+      <p>Du bekommst gleich eine E-Mail mit deinem Termin. Sie kommt von Google Kalender. Schau bitte auch im Spam-Ordner nach.</p>
+    </div>
+  </div>
+
   <div class="kasten" id="so-bekommst-du">
     <div class="titel"><h2>So bekommst du deine Rheuma-Analyse</h2></div>
     <div class="innen">
@@ -70,7 +81,7 @@ li{margin-bottom:8px}
     </div>
   </div>
 
-  <div class="wichtig">
+  <div class="wichtig" id="wichtig">
     <p><b>Bitte erledige jetzt gleich diese zwei Schritte.</b> Das geht schnell. Erst dann kann ich mich auf dich vorbereiten.</p>
   </div>
 
@@ -81,7 +92,7 @@ li{margin-bottom:8px}
     </div>
     <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0LxKMivXGP2ECdhL_kVCEm3D4RxY1vffwRf-foMkK4_PJt-VYzFSlADr8hMB-Rvyag7_VWJJ-F?gv=true" title="Termin wählen" loading="lazy"></iframe>
   </div>
-  <p class="hinweis">Du siehst keinen Kalender? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0LxKMivXGP2ECdhL_kVCEm3D4RxY1vffwRf-foMkK4_PJt-VYzFSlADr8hMB-Rvyag7_VWJJ-F?gv=true" target="_blank" rel="noopener">Dann öffne ihn hier.</a></p>
+  <p class="hinweis" id="kalender-hinweis">Du siehst keinen Kalender? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0LxKMivXGP2ECdhL_kVCEm3D4RxY1vffwRf-foMkK4_PJt-VYzFSlADr8hMB-Rvyag7_VWJJ-F?gv=true" target="_blank" rel="noopener">Dann öffne ihn hier.</a></p>
 
   <div class="kasten" id="unterlagen">
     <div class="titel"><b class="nr">2</b><h2>Schick mir deine Unterlagen</h2></div>
@@ -112,6 +123,33 @@ li{margin-bottom:8px}
   <p class="klein">Die Abbuchung erfolgt durch Digistore24.com.</p>
 </div>
 <p class="fuss"><a href="/impressum/">Impressum</a> | <a href="/datenschutz/">Datenschutz</a> | <a href="/agb/">AGBs</a></p>
+<script>
+/* Neuer Weg (seit Dez. 2026): Termin wurde VOR der Zahlung auf /analyse/termin gewaehlt.
+   Dann hier den Termin zeigen und die Google-Terminwahl ausblenden. Ohne gewaehlten Termin bleibt alles wie bisher. */
+(function(){
+  try{
+    var t=JSON.parse(localStorage.getItem('rf_termin')||'null');
+    if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(t.tag||'')||!/^\d{2}:\d{2}$/.test(t.zeit||''))return;
+    var custom=new URLSearchParams(location.search).get('custom');
+    var alter=Date.now()-(t.z||0);
+    var passt=custom?custom.toUpperCase()===String(t.nummer).toUpperCase()&&alter<7*864e5:alter>=0&&alter<3*36e5;
+    if(!passt)return;
+    var TAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+    var MONATE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+    var d=new Date(Date.UTC(+t.tag.slice(0,4),+t.tag.slice(5,7)-1,+t.tag.slice(8,10)));
+    var uhr=t.zeit.slice(3)==='00'?(+t.zeit.slice(0,2))+' Uhr':t.zeit+' Uhr';
+    var WIE={telefon:'Am Telefon. Wir rufen dich an.',video:'Per Video. Den Link zum Gespräch bekommst du vorher per E-Mail.',vorort:'Bei mir in Königswinter bei Bonn. Die Adresse bekommst du vorher per E-Mail.'};
+    document.getElementById('termin-wann').textContent=TAGE[d.getUTCDay()]+', '+d.getUTCDate()+'. '+MONATE[d.getUTCMonth()]+' '+d.getUTCFullYear()+', '+uhr;
+    document.getElementById('termin-wie').textContent=WIE[t.wie]||'';
+    document.getElementById('dein-termin').hidden=false;
+    document.getElementById('termin').hidden=true;
+    document.getElementById('kalender-hinweis').hidden=true;
+    document.querySelector('#unterlagen .nr').textContent='1';
+    document.getElementById('wichtig').innerHTML='<p><b>Bitte erledige jetzt gleich noch diesen einen Schritt.</b> Das geht schnell. Erst dann kann ich mich auf dich vorbereiten.</p>';
+    (window.dataLayer=window.dataLayer||[]).push({event:'termin_bestaetigt_seite'});
+  }catch(e){}
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-667197452"></script>
 <script>
 /* Google Ads: "Rheuma-Analyse Kauf". Zaehlt bei jedem Aufruf der Dankeseite, bewusst ohne weitere Pruefung (Wunsch Betreiber 17.12.2026). */

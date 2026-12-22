@@ -1,0 +1,5 @@
+# Nicht auf die Webseite laden
+# Quelltext des Google-Terminprogramms (laeuft bei Google, nicht hier)
+/google-skript
+# Lokale Einstellungen von Claude Code
+/.claude
