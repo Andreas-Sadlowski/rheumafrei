@@ -102,6 +102,14 @@ li{margin-bottom:10px}
 .notiz{background:#FEF08A;border:2px dashed #CA8A04;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:.95rem;line-height:1.5}
 .kopf{background:#F6FAF9;border:1px solid #D1D5DB;border-radius:12px;padding:14px 18px;margin:0 0 26px;font-size:1rem;line-height:1.6}
 .kopf p{margin:0}.kopf a{color:#0F766E;font-weight:700;text-decoration:none}
+.mitbild{display:flex;gap:16px;align-items:center}
+.mitbild .foto{width:104px;height:124px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #0F766E;flex:none}
+@media(max-width:480px){.mitbild{align-items:flex-start;gap:12px;padding:14px}.mitbild .foto{width:84px;height:104px}}
+.saetze{list-style:none;padding:0;margin:0 0 18px}
+.saetze li{background:#FFF7ED;border-left:5px solid #F97316;border-radius:0 10px 10px 0;padding:11px 16px;margin:0 0 9px;font-weight:600}
+.stimme .clip{aspect-ratio:16/9;border-radius:10px}
+.stimme:has(.clip){grid-template-columns:1fr}
+.ganz{display:block;width:100%;border:0;background:none;padding:9px 0 2px;font:inherit;font-size:.95rem;font-weight:600;color:#0F766E;text-decoration:underline;cursor:pointer;text-align:center}
 .gross{font-size:1.2rem;border-left:5px solid #F97316;padding:6px 0 6px 16px}
 .punkte li::marker,.fakten li::marker{color:#0F766E;font-weight:700}
 .fakten li{margin-bottom:16px}
@@ -123,156 +131,165 @@ sup a{color:#0F766E;text-decoration:none}
 <div class="blatt">
 
 
-  <p class="vorzeile">An alle mit rheumatoider Arthritis, die nicht mehr weiterwissen:</p>
-  <h1><span class="h1a">„Wie du wieder schmerzfrei leben kannst, auch wenn du schon alles probiert&nbsp;hast&nbsp;–</span><span class="h1b">und warum der Weg dahin nicht in deinen Gelenken&nbsp;anfängt“</span></h1>
-  <p class="unter">Kyung konnte ihre Zahnbürste nicht mehr halten. Später war sie „98&nbsp;Prozent schmerzfrei“ und rannte mit ihrer Tochter über eine Blumenwiese.</p>
-  <p class="unter">Finde heraus, wo dein Weg anfängt: In deiner Persönlichen Rheuma-Analyse bekommst du deinen Plan. Ohne dass du ein Medikament absetzen musst.</p>
-  <p><b>In diesem Brief erfährst du:</b></p>
-  <ul class="punkte">
-    <li>Was der Rheumatologe meiner Frau für die nächsten sechs Monate vorhersagte. Und was dann wirklich geschah.</li>
-    <li>14 Fragen, die dir wahrscheinlich noch kein Rheumatologe gestellt hat. Die erste ist die wichtigste.</li>
-    <li>Die 5 Stellen, an denen ich seit 20 Jahren die Zerstörung finde.</li>
-    <li>Warum die meisten Rheumatiker nicht übersäuert sind und Basenpulver deshalb so vielen nichts bringt.</li>
-    <li>Den gut gemeinten Schritt, nach dem meine Frau jedes Mal flach lag.</li>
-    <li>Was Harry mit 93 antwortete, als er hörte: „Chronisch, unheilbar, damit müssen Sie leben.“ Es waren zwei Wörter.</li>
-    <li>Wie mein Weg zu deinen Medikamenten passt.</li>
-  </ul>
-
-  <div class="kopf">
-    <p><b>Von:</b> Andreas Sadlowski, Königswinter bei Bonn<br>
+  <p class="vorzeile">An alle mit Rheuma und rheumatoider Arthritis, die nicht mehr weiterwissen:</p>
+  <h1><span class="h1a">„Wie du wieder schmerzfrei leben kannst, auch wenn du schon alles probiert&nbsp;hast&nbsp;–</span> <span class="h1b">und warum der Weg dahin nicht in deinen Gelenken&nbsp;anfängt“</span></h1>
+  <p class="unter">Mit 60 ging Christiane am Rollator durch ihre eigene Wohnung. Ihre Rheumaärztin sagte: „diese Spritze werden Sie nie mehr los“.</p>
+  <p class="unter">Nachdem sie meinen Weg gegangen ist, schrieb ihr ihre Rheumaärztin: „völlig unauffällige Blutwerte!“ Und Christiane sagt: „ich habe keine Schmerzen mehr“.</p>
+  <div class="kopf mitbild">
+    <img class="foto" src="/assets/img/andreas-sadlowski-portrait.jpg" alt="Andreas Sadlowski" width="104" height="124">
+    <p><b>Von:</b> Andreas Sadlowski, Königswinter bei Bonn. Meine eigene Frau hatte rheumatoide Arthritis. Seit 2002 erforsche ich die Ursachen rheumatischer Erkrankungen.<br>
     <b>Telefon:</b> <a href="tel:+4922232959599" data-tel>02223 2959599</a> <span class="nw">(Mo–Fr, 9–17&nbsp;Uhr)</span><br>
     <b>Datum:</b> <span id="heute">heute</span><br>
-    <b>An:</b> Dich, wenn du rheumatoide Arthritis (chronische Polyarthritis) hast und nicht mehr weißt, wem du noch glauben sollst</p>
+    <b>An:</b> Dich, wenn du rheumatoide Arthritis (Rheuma, chronische Polyarthritis) hast und nicht mehr weißt, wem du noch glauben sollst</p>
   </div>
+
+  <p><b>In diesem Brief erfährst du:</b></p>
+  <ul class="punkte">
+    <li><b>Warum dir bisher nichts geholfen hat.</b> Es liegt nicht an dir.</li>
+    <li>Helgas Geschichte: Vierter Stock, kein Fahrstuhl, die ganze Wirbelsäule entzündet. Und seit über zehn Jahren <b>kein akuter Schub mehr.</b></li>
+    <li>Womit der Rheumatologe meiner Frau drohte. Und was dann wirklich geschah.</li>
+    <li>Die 5 Stellen in deinem Körper, an denen Rheuma anfängt. Keine davon ist ein Gelenk.</li>
+    <li>14 Fragen, die dir wahrscheinlich noch kein Rheumatologe gestellt hat. Die erste ist die wichtigste.</li>
+    <li>Den gut gemeinten Schritt, nach dem meine Frau jedes Mal flachlag.</li>
+    <li>Was Harry mit 93 antwortete, als er hörte: „Chronisch, unheilbar, damit müssen Sie leben.“ Es waren zwei Wörter.</li>
+  </ul>
+  <p>Und am Ende weißt du, wie wir in deiner <b>Persönlichen Rheuma-Analyse</b> herausfinden, wo es bei dir anfängt und wie du endlich dein Rheuma besiegst.</p>
 
   <p>Liebe Leserin, lieber Leser,</p>
   <p>kennst du das?</p>
-  <p>Morgens sind deine Hände so steif, dass du keine Flasche aufbekommst.</p>
-  <p>Bei der Arbeit musst du funktionieren. Also beißt du die Zähne zusammen, damit keiner etwas merkt.</p>
-  <p>Abends weißt du nicht, welches Gelenk dich morgen lahmlegt.</p>
-  <p>Nachts liegst du wach, weil die Schmerzen gerade in der Ruhe am schlimmsten sind.</p>
-  <p>Du nimmst starke Medikamente, vielleicht auch eine Spritze, und hast Angst vor den Nebenwirkungen. Du bist angeblich „gut eingestellt“. Und die Schübe kommen trotzdem. Oder die Wirkung lässt nach, und es kommt das nächste Medikament.</p>
-  <p>Auf einen Termin beim Rheumatologen wartest du Monate. Dann hörst du: „Die Ursache kennt man nicht. Damit werden Sie Ihr Leben lang zu tun haben.“ Keiner fragt dich, was passiert ist, bevor es anfing. Du bekommst ein Rezept und gehst nach Hause. Und fühlst dich allein gelassen.</p>
-  <p>Manchmal bist du einfach nur müde. Müde davon, jeden Tag zu kämpfen.</p>
-  <p>Dabei wünschst du dir nichts Großes. Dein Brot selbst schneiden. Nachts durchschlafen. Für morgen zusagen und es halten können. Einfach leben. Ohne diesen ständigen Schmerz.</p>
-  <p>Wenn du dich hier wiederfindest, dann lies bitte weiter. Ich habe diese Seite für dich geschrieben.</p>
-  <p>Mein Name ist Andreas Sadlowski. Seit über 20 Jahren beschäftige ich mich mit nichts anderem als mit Rheuma. Ich habe zwei Bücher darüber geschrieben. Eines gibt es in 6 Sprachen, über 40.000 Menschen haben es gelesen.</p>
+  <p>Du wachst auf, und deine Finger sind dick und heiß. Die Gelenke brennen, als hätte dir jemand über Nacht Glasscherben hineingestreut. Eine Faust machen? Unmöglich. Die ersten Schritte fühlen sich an, als würdest du barfuß über Kieselsteine laufen.</p>
+  <p>Es dauert eine halbe Stunde, bis du die Kaffeetasse halten kannst. Dann die Türklinke. Der Kamm. Die Flasche. Der Knopf an der Bluse. Jeder Handgriff ist ein Stich.</p>
+  <p>Und irgendwann kommt der Tag, an dem du zum ersten Mal jemanden bitten musst, dir beim Anziehen zu helfen. Du schämst dich dafür.</p>
+  <p>Dein Enkel streckt die Arme nach dir aus. Und du hebst ihn nicht hoch, weil du es nicht mehr kannst.</p>
+  <p>Auf Fotos versteckst du deine Hände. Bei der Arbeit beißt du die Zähne zusammen, damit keiner etwas merkt. Fragt jemand, wie es dir geht, lächelst du und sagst: „Geht schon.“ Deine Schmerzen sieht dir ja keiner an. Und manche glauben dir nicht. Kyung, die du noch kennenlernst, ging es so mit ihrem eigenen Mann: „der hat lange gedacht, ich übertreibe.“</p>
+  <p>Du sagst Treffen ab, weil du nicht weißt, wie der Tag wird. Und irgendwann fragt dich keiner mehr.</p>
+  <p>Nachts liegst du wach, weil die Schmerzen gerade in der Ruhe am schlimmsten sind. Dann kommen die Gedanken, die du niemandem erzählst:</p>
+  <p class="gross"><b>Wie sieht das in fünf Jahren aus? Werde ich ein Pflegefall? Falle ich meinen Kindern zur Last?</b></p>
+  <p>Dabei tust du doch alles. Du nimmst starke Medikamente, vielleicht auch eine Spritze. Und das, obwohl du Angst vor den Nebenwirkungen hast. Du bist angeblich „gut eingestellt“. Dann kommt der nächste Schub. Und das nächste Medikament. Und du wartest wieder, ob es hilft.</p>
+  <p>Auf den Termin beim Rheumatologen wartest du Monate. Nach ein paar Minuten stehst du wieder draußen, mit einem Rezept und den Worten: „Die Ursache kennt man nicht. Damit müssen Sie leben.“</p>
+  <p>Zu Hause im Schrank stehen die Kapseln, die Pulver und die Vitamine. Jedes davon war einmal eine Hoffnung. Und nach jeder Hoffnung kam die Enttäuschung. Die ist oft schlimmer als der Schmerz.</p>
+  <p>Und das Schlimmste siehst du nicht: <b>Solange die Entzündung läuft, geht die Zerstörung in deinen Gelenken weiter.</b><sup><a href="#quellen">1</a></sup> Am Knorpel. Am Knochen. Heute. Morgen. Auch in dieser Nacht. Und manches davon kommt nie wieder in Ordnung.</p>
+  <p>Das ist die schlechte Nachricht. Jetzt kommt die gute: <b>Es muss nicht so bleiben.</b> Christiane ging es so wie dir.</p>
 
-  <p>Ich bin kein Arzt. Mein Studium fing 2002 zu Hause an, bei meiner eigenen Frau. Es dauert bis heute. Davon erzähle ich dir gleich. Und eins vorweg: Du musst nichts absetzen. Mein Weg läuft neben deiner Behandlung.</p>
-  <p>Zu mir kommen die meisten erst, wenn sie nicht mehr weiterwissen. So wie Kyung. Sie war 33 und arbeitete im Außendienst, als das Rheuma kam. Zeitweise konnte sie ihre Zahnbürste nicht mehr halten. Ihr größter Wunsch war, mit ihrer kleinen Tochter barfuß über eine Blumenwiese zu rennen. Was daraus geworden ist, erzählt sie dir gleich selbst.</p>
-  <p>In diesen 20 Jahren habe ich etwas gelernt, das dir wahrscheinlich noch keiner gesagt hat:</p>
-  <p class="gross"><b>Deine rheumatoide Arthritis fängt nicht in den Gelenken an. Die Gelenke sind nur der Ort, an dem du sie spürst.</b></p>
-  <p>Das ist eine gute Nachricht. Vielleicht hast du bisher nur am falschen Ort gesucht.</p>
-
-  <h2>„In sechs Monaten sitzen Sie im Rollstuhl“</h2>
-  <p>Woher ich das weiß? Nicht aus Büchern. Es fing mit einem Satz an, den ich nie vergessen werde:</p>
-  <div class="fall"><p>„Sie haben eine schwere, unheilbare rheumatische Erkrankung. Und wenn Sie nicht in den nächsten sechs Monaten beginnen, sie mit Medikamenten zu behandeln, sitzen Sie im Rollstuhl.“</p></div>
-  <p>Das sagte der Rheumatologe zu meiner damaligen Frau. Sie hatte rheumatoide Arthritis. So wie du.</p>
-  <p>Vier Jahre lang wollte sie nicht zum Arzt. Überall hieß es ja: unheilbar, du musst Medikamente nehmen. Also zögerten wir es hinaus. Bis dahin waren fast alle ihre Gelenke entzündet. Ihre Finger waren krumm, und sie schämte sich dafür. Mit 23, 24 Jahren lag sie oft nur noch flach. Ich musste sie tragen.</p>
-
-  <p>Heute würde ich niemandem raten, so lange zu warten.</p>
-  <p>Ein halbes Jahr vor dem Termin hatte sie angefangen, natürliche Mittel zu nehmen. Es ging ihr langsam besser. Voller Hoffnung erzählten wir das dem Rheumatologen.</p>
-  <p>Seine Antwort: „Scherzen Sie nicht. Das ist rausgeschmissenes Geld.“</p>
-  <p>Verzweifelt fuhren wir nach Hause.</p>
-  <p>Ich mache ihm keinen Vorwurf. Er hat gesagt, was er gelernt hat.</p>
-  <p>Dann kam der Tag, an dem sie laut Arzt im Rollstuhl sitzen sollte. Stattdessen hätte sie zwei Rollstühle heben können.</p>
-  <p>Wir dachten, sie hätte es geschafft. Dann ging es wieder bergab.</p>
-  <p>Ich fing an zu suchen. Ich las Bücher, sprach mit Ärzten, probierte vieles aus. „Ich hab's!“, sagte ich zu ihr. „Ich weiß, warum du noch krank bist.“ Und sie machte mit. Zehnmal ging es hoch und wieder runter. Irgendwann war sie müde. „Das hat keinen Sinn“, sagte sie.</p>
-  <p>Manchmal fragte sie: „Ich bin bestraft. Warum?“ Heute sage ich jedem, der so denkt: Keiner ist krank, weil er ein schlechter Mensch ist.</p>
-  <p>Vielleicht kennst du das alles. Jedes neue Mittel macht neue Hoffnung. Und dann kommt die Enttäuschung. Die ist oft schlimmer als der Schmerz.</p>
-
-  <h2>Der Fehler, der mich mehr gelehrt hat als alle Bücher</h2>
-  <p>Irgendwann ging es meiner Frau gut. Drei Monate lang war sie komplett schmerzfrei.</p>
-  <p>Da dachte ich: Jetzt muss noch das Amalgam aus den Zähnen. Alle zwei Wochen ließen wir eine Füllung entfernen.</p>
-  <p>Nach jedem Zahnarztbesuch lag sie flach. Nach drei Tagen hatte sie sich erholt. Dann kam der nächste Termin. Und wieder lag sie flach.</p>
-  <p>Das war keine Einbildung. In den Büchern stand zwar „Vorsicht“. Aber ich hatte es nicht ernst genommen.</p>
-  <p>Der Schritt war richtig. Der Zeitpunkt war falsch.</p>
-  <p class="gross"><b>Seitdem weiß ich: Selbst ein richtiger Schritt kann dir schaden, wenn er zur falschen Zeit kommt.</b></p>
-  <p>Deshalb hat bei mir alles seine Reihenfolge. Welcher Schritt bei dir zuerst kommt und wann der Zahnarzt an der Reihe ist, das klären wir in unserem Gespräch. Dazu gleich mehr.</p>
-  <p>Und meine Frau? Wir haben trotz allem weitergemacht. Nach einigen Jahren war sie komplett beschwerdefrei: ohne Schmerzen und mitten zurück im normalen Leben.</p>
-  <p>Aus dem, was ich bei ihr gelernt habe, wurde ein Weg. Ich schrieb ihn auf und gab ihn weiter. Vielen half er. Aber nicht jedem. Also suchte ich weiter. Mein Buch habe ich inzwischen über 200-mal überarbeitet.</p>
-  <p>Seitdem bin ich diesen Weg mit Tausenden Menschen gegangen. Drei von ihnen erzählen es dir jetzt selbst.</p>
-
-  <h2 id="stimmen">Drei Menschen, die da waren, wo du jetzt bist</h2>
-  <p>Mit Kyung habe ich per Video gesprochen. Christiane und Harry habe ich zu Hause besucht. Tipp auf ein Bild, dann erzählen sie es dir selbst.</p>
+  <h2>Vom Rollator zu „ich bin geheilt“</h2>
+  <p>Christiane war gerade 60 geworden, da lag sie sieben Tage im Krankenhaus. Die Knie rot, heiß und geschwollen. Beide Handgelenke dick. Dann stand es fest: rheumatoide Arthritis.</p>
+  <p>Sie konnte kein Brot mehr schneiden. Sie konnte sich morgens die Haare nicht mehr föhnen. Eine Freundin brachte ihr einen Rollator. Den brauchte sie in ihrer eigenen Wohnung.</p>
+  <p>Und sie lebt allein. Ihre schlimmste Angst: „hier alles aufgeben zu müssen. Wirklich die Wohnung nicht mehr halten zu können.“</p>
+  <p>Der Arzt sagte ihr, sie müsse ein starkes Rheuma-Medikament nehmen. „da habe ich wirklich geweint.“ Dann kam etwas noch Stärkeres, eine Spritze. Damit ging es ihr besser. Aber ganz beschwerdefrei war sie nie. Und ihre Rheumaärztin sagte: „diese Spritze werden Sie nie mehr los“.</p>
+  <p>Christiane dachte nur: „geht nicht, gibt's nicht“.</p>
+  <p>Sie fragte vier Ärzte. Sie versuchte es beim Heilpraktiker. Sie bekam Vitamin-Infusionen und bezahlte sie selbst. In zwei Jahren gab sie rund 4.500&nbsp;€ aus. Ihr Urteil: „Es hat alles letztendlich nichts gebracht.“ Und hinterher? „die haben mich nach den Behandlungen niemals gefragt, wie ist es denn jetzt?“</p>
+  <p>Dann fand sie mich im Internet. Geglaubt hat sie mir nicht: „Ich war ja erst bei dir auch sehr skeptisch.“ Also schrieb sie mir eine Nachricht, nur um zu sehen, „ob da eine Antwort kommt“. Ich schrieb zurück. Da dachte sie: „da ist wirklich ein Mensch hinter. Und nicht nur eine Maschine …“</p>
+  <p>Sie fing klein an, nur mit dem ersten Schritt. Nach zwei, drei Wochen sagte sie sich: „Ich riskiere das jetzt mal“. Und sie ging weiter, einen Schritt nach dem anderen.</p>
+  <p>Dann kam der Rückschlag. Sie ließ ihr Medikament zu früh weg. Das hat sie „wirklich bitter bereut, weil ich extreme Schmerzen in der Nacht bekam“.</p>
+  <p>Viele hätten jetzt aufgegeben. Christiane dachte: „was kann schlimmeres sein, als diese Schmerzen zu behalten?“ Und dann: „ich ziehe das jetzt durch“. Denn einer der Schritte hatte ihr schon zwei Tage geschenkt, an denen sie „komplett schmerzfrei“ war. Für sie stand fest: „dann kann das nur der richtige Weg sein.“</p>
+  <p>Später habe ich sie zu Hause besucht. Da sagte sie in die Kamera:</p>
+  <div class="fall"><p><b>„… ich habe keine Schmerzen mehr, ich nehme keine Medikamente mehr und ich habe es nicht für möglich gehalten, dass ich wirklich so weit komme.“</b></p></div>
+  <p>Und ihre Rheumaärztin schrieb ihr: „völlig unauffällige Blutwerte“.</p>
   <div class="stimmen">
-    <div class="stimme" id="kyung">
-      <div class="bild"><button type="button" class="video" data-video="_c4BD3S3wJ0" data-zeit="" data-name="Kyung" aria-label="Interview mit Kyung abspielen"><img src="/assets/img/stimme-kyung.jpg" alt="Kyung im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;Interview ansehen</span></button><p class="bildtext">Kyung, als sie „Ja, schon längst“ sagt</p></div>
-      <div><p class="titel">Von 5 Prozent Kraft auf die Blumenwiese</p><p>„Ich hatte streckenweise 5% nur.“ … „ich konnte meine Zähne zum Teil gar nicht bürsten, weil ich meine Zahnbürste nicht halten konnte.“</p><p>Im Gespräch habe ich sie nach ihrem größten Wunsch gefragt, der Blumenwiese. Ist er in Erfüllung gegangen?</p><p>„Ja, schon längst, schon längst.“ … „Ich kann voll rennen. Jetzt hat sie mich natürlich überholt …“</p><p>Und ihre Gelenke? „… wirklich sprinten konnte ich, keine Schmerzen. Und alles nicht mehr angeschwollen, alles wieder gerade.“</p><p class="wer"><b>Kyung</b>, rheumatoide Arthritis mit 33</p></div>
-    </div>
     <div class="stimme" id="christiane">
-      <div class="bild"><button type="button" class="video" data-video="-19tV98mRcc" data-zeit="&amp;start=87" data-name="Christiane" aria-label="Interview mit Christiane abspielen"><img src="/assets/img/stimme-christiane.jpg" alt="Christiane im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;Interview ansehen</span></button><p class="bildtext">Christiane erzählt von ihren neuen Blutwerten: „Ich war wirklich total glücklich.“</p></div>
-      <div><p class="titel">Erst der Rollator. Dann: „ich kann meinen Arbeitsalltag stemmen“</p><p>Mit 60 ging Christiane in der Wohnung am Rollator. Sie konnte kein Brot mehr schneiden. Als ich sie besuchte, klang das ganz anders:</p><p>„mir geht es ja gut, ich fühle mich einfach gut. Ich kann mich komplett bewegen, ich habe Kraft, ich kann meinen Arbeitsalltag stemmen, ich muss keinen Mittagsschlaf mehr machen.“</p><p class="wer"><b>Christiane</b>, rheumatoide Arthritis mit 60</p></div>
-    </div>
-    <div class="stimme" id="harry">
-      <div class="bild"><button type="button" class="video" data-video="Ve2iHLSzJbY" data-zeit="&amp;start=143&amp;end=948" data-name="Harry" aria-label="Interview mit Harry abspielen"><img src="/assets/img/stimme-harry.jpg" alt="Harry im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;Interview ansehen</span></button><p class="bildtext">Harry, 99 Jahre alt: „Aber du musst das wollen.“</p></div>
-      <div><p class="titel">„Damit müssen Sie leben“, hieß es mit 93. Harrys Antwort: „Ich nicht.“</p><p>340 Kilometer bin ich gefahren, um Harry zu besuchen. Da war er 99. So hatte es bei ihm angefangen: „Jede Bewegung war begleitet von Höllenschmerzen …“ … „Vor Schmerzen konnte ich auch nicht mehr sprechen. Mir liefen nur noch die Tränen aus den Augen.“</p><p>„… nach anderthalb Jahren, so lange hat es zwar gedauert, war ich wie neu geboren, konnte alle Gelenke bewegen und das Wort rheumatoide Arthritis wusste ich nicht mehr zu buchstabieren.“</p><p>Und zu allen, die zweifeln, sagt er im Interview: „guck mich doch mal an. Ich konnte gar nichts mehr.“ … „Wenn du das auch willst, dann nimm dir ein Beispiel. Aber du musst das wollen.“</p><p class="wer"><b>Harry</b>, rheumatoide Arthritis mit 93</p></div>
+      <div class="bild"><button type="button" class="video" data-clip="/assets/video/christiane-kurz.mp4" data-name="Christiane kurz" aria-label="Kurzer Ausschnitt: Christiane erzählt"><img src="/assets/img/stimme-christiane.jpg" alt="Christiane im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;50 Sekunden ansehen</span></button><button type="button" class="ganz" data-video="-19tV98mRcc" data-zeit="&amp;start=87" data-name="Christiane">Ganzes Interview ansehen</button></div>
+      <div><p class="titel">Sieh sie dir selbst an</p><p>„mir geht es ja gut, ich fühle mich einfach gut. Ich kann mich komplett bewegen, ich habe Kraft, ich kann meinen Arbeitsalltag stemmen, ich muss keinen Mittagsschlaf mehr machen.“</p><p class="wer"><b>Christiane</b>, rheumatoide Arthritis mit 60</p></div>
     </div>
   </div>
-  <p class="hinweis">Jeder Verlauf ist anders. Diese Berichte sind kein Versprechen für ein bestimmtes Ergebnis. Setz Medikamente nie auf eigene Faust ab.</p>
-  <p>Du willst gleich wissen, wie ich mir deinen Fall ansehe? <a class="sprung" href="#analyse-start">Hier steht, wie die Persönliche Rheuma-Analyse abläuft.</a> Oder lies weiter. Dann verstehst du, warum dir so vieles bisher nicht geholfen hat.</p>
+  <p>Und was hat sie nun anders gemacht als in den Jahren davor? Sie hat nicht noch ein Mittel für ihre Gelenke gesucht. Sie hat dort angefangen, wo es losgeht.</p>
 
-  <h2>Es fängt nicht im Gelenk an: Das sieht inzwischen auch die Forschung so</h2>
-  <p>Das sage nicht nur ich. Forscher haben alte Blutproben von Blutspendern untersucht. Bei vielen, die später rheumatoide Arthritis bekamen, waren die typischen Rheuma-Antikörper schon im Blut. Jahre bevor das erste Gelenk wehtat.<sup><a href="#quellen">1</a></sup></p>
-  <p>Deshalb vermuten Forscher den Anfang heute nicht mehr im Gelenk. Sondern dort, wo der Körper mit der Außenwelt in Berührung kommt: im Darm, am Zahnfleisch und in der Lunge.<sup><a href="#quellen">2</a></sup></p>
-  <p>Und die Forschung kennt noch mehr, was im ganzen Körper mitspielt:</p>
-  <ul class="punkte">
-    <li><b>Die Leber.</b> Fast alles, was aus dem Darm ins Blut kommt, fließt zuerst durch sie hindurch. Dort entscheidet sich mit, was dein Immunsystem duldet und was es angreift. Die Leber ist also auch ein Organ deines Immunsystems.<sup><a href="#quellen">3</a></sup></li>
-    <li><b>Das Lymphsystem.</b> Es transportiert ab, was sich im entzündeten Gelenk sammelt. Forscher sehen darin inzwischen einen neuen Ansatzpunkt bei rheumatoider Arthritis.<sup><a href="#quellen">4</a></sup></li>
-    <li><b>Die Seele.</b> Wer an den Folgen von schwerem Stress leidet, etwa nach einem Trauma, erkrankt häufiger an Autoimmunkrankheiten. Das zeigt eine Studie aus Schweden mit über 100.000 Betroffenen. Untersucht wurden 41 Krankheiten, auch die rheumatoide Arthritis.<sup><a href="#quellen">5</a></sup></li>
-    <li><b>Das Nervensystem.</b> Der Vagusnerv bringt deinen Körper zur Ruhe. Er bremst aber auch Entzündungen. In einer ersten Studie regten Forscher diesen Nerv bei 17 Menschen mit rheumatoider Arthritis an. Die Entzündung ließ messbar nach.<sup><a href="#quellen">6</a></sup></li>
-  </ul>
+  <h2>Deine Gelenke sind nur der Ort, an dem du es spürst</h2>
+  <p>Stell dir ein Aquarium vor. Der Filter fällt aus. Das Wasser wird trüb. Die Fische werden krank.</p>
+  <p>Was machst du? Gibst du jedem Fisch eine Tablette? Natürlich nicht. Du machst den Filter sauber.</p>
+  <p>Deine Gelenke sind die Fische. Das Wasser ist dein Blut. Und die Filter sind deine Nieren, deine Leber und dein Darm. Genau dort hat Christiane angefangen.</p>
+  <p class="gross"><b>Alle schauen auf die Fische. Ich schaue seit über 20 Jahren auf die Filter. Und auf das, was dein Wasser jeden Tag neu trübt.</b></p>
+  <p>Das ist nicht nur meine Meinung. Forscher haben alte Blutproben von Blutspendern untersucht. Bei vielen, die später rheumatoide Arthritis bekamen, waren die typischen Rheuma-Antikörper schon im Blut. Jahre bevor das erste Gelenk wehtat.<sup><a href="#quellen">2</a></sup> Den Anfang vermuten Forscher heute woanders: im Darm, am Zahnfleisch und in der Lunge.<sup><a href="#quellen">3</a></sup></p>
+  <p>Warum fragt dich dann keiner nach deinem Darm? Dazu komme ich noch. Erst erzähle ich dir, wie ich darauf gekommen bin.</p>
 
-  <h2>Zerstörung und Aufbau: Was in deinen Gelenken passiert</h2>
-  <p>Vielleicht hast du selbst schon gemerkt: Nach Stress, nach bestimmtem Essen oder nach einem Infekt kommt der nächste Schub. Das sind keine Zufälle. Das sind Hinweise darauf, wo bei dir zerstört wird.</p>
-  <p>In deinem Körper wird jeden Tag zerstört und aufgebaut. Rund 330 Milliarden Zellen ersetzt er täglich. Fast alle davon sind Blutzellen und Zellen der Darmwand.<sup><a href="#quellen">7</a></sup></p>
-  <p>Auch in deinen Gelenken passiert das jeden Tag. Im Knochen zum Beispiel bauen bestimmte Zellen ab, andere bauen wieder auf. Solange beides im Gleichgewicht ist, bleibt das Gelenk gesund.</p>
-  <p>Bei rheumatoider Arthritis kippt dieses Gleichgewicht. Im Gelenk trifft es zuerst die Gelenkinnenhaut. Sie entzündet sich, wuchert und greift den Knorpel an. Die Entzündung treibt außerdem die Zellen an, die Knochen abbauen. Und sie bremst die Zellen, die reparieren. So entstehen die Schäden, die man später im Röntgenbild sieht. Das ist keine Theorie von mir, das steht so in der Fachliteratur.<sup><a href="#quellen">8</a></sup></p>
-  <p>Medikamente sollen die Entzündung bremsen und damit die Zerstörung. Wenn das klappt, ist es viel wert. Aber wie oft hast du schon gewechselt, weil eins nicht geholfen hat? Oder irgendwann nicht mehr? Und keins davon fragt: Woher kommt die Zerstörung? Und was fehlt deinem Körper, damit er wieder aufbauen kann?</p>
-  <p>Genau diese Frage stelle ich seit über 20 Jahren. Deshalb heißt mein Buch „Dekonstruktion im Menschen“. Der Untertitel sagt, worum es geht:</p>
-  <div class="fall"><p><b>„Das Verständnis der aufbauenden und zerstörenden Prozesse im Körper als Schlüssel zur wahren Gesundheit“</b></p></div>
-  <p>Zerstörung und Aufbau. Diese beiden Prozesse laufen in jedem Menschen, sein Leben lang. Und sie entscheiden über Gesundheit oder Krankheit.</p>
-  <p>Was nützt es, alles über Antikörper, T-Zellen und Entzündungswerte zu wissen, wenn man nicht erkennt, was dahinter steuert?</p>
-  <p>Deshalb schaue ich bei jedem Menschen auf drei Ebenen: im Körper, in der Seele und im Geist. Wo wird zerstört? Und wo wird zu wenig aufgebaut?</p>
-  <p>Die Zerstörung finde ich seit 20 Jahren an denselben fünf Stellen. Ich nenne sie die 5 Ursachen: die Nieren, die Leber, der Darm, die Zähne und die Seele, also Stress, Kummer und alles, was dich seit Jahren belastet. Mindestens drei davon spielen bei fast jedem mit, der zu mir kommt. Vier davon hast du oben schon bei der Forschung gesehen: den Darm, den Mund, die Leber und die Seele.</p>
-  <p>Das ist die Kurzfassung. In unserem Gespräch schaue ich mir noch mehr an, zum Beispiel deine Schilddrüse und dein Nervensystem: Kommt dein Körper überhaupt noch zur Ruhe?</p>
-  <p>Am Ende läuft alles auf eins hinaus: auf dein Blut. Dein Gelenkknorpel hat keine eigenen Blutgefäße. Er wird über die Gelenkflüssigkeit versorgt, und die bildet dein Körper aus deinem Blut. Was dein Blut belastet, bekommt also auch dein Gelenk ab. Deshalb muss dein Blut sauber sein.</p>
-  <p class="gross"><b>Solange die Ursachen bleiben, behandelst du den Ort, an dem es wehtut. Aber nicht den Ort, an dem es anfängt.</b></p>
-  <p>Welche der fünf sind es bei dir?</p>
+  <h2>Der Arzt sagte: Rollstuhl!</h2>
+  <p>Mein Name ist Andreas Sadlowski. Mein Studium fing 2002 an. Nicht an der Universität, sondern zu Hause. Bei meiner eigenen Frau.</p>
+  <p>Ich saß neben ihr, als der Rheumatologe sagte:</p>
+  <div class="fall"><p>„Sie haben eine schwere, unheilbare rheumatische Erkrankung. Und wenn Sie nicht in den nächsten sechs Monaten beginnen, sie mit Medikamenten zu behandeln, sitzen Sie im Rollstuhl.“</p></div>
+  <p>Meine Frau war damals Anfang 20. Sie hatte rheumatoide Arthritis. So wie du. Fast alle ihre Gelenke waren entzündet. Ihre Finger waren krumm, und sie schämte sich dafür. Oft lag sie nur noch flach. Dann habe ich sie getragen.</p>
+  <p>Sie war da schon vier Jahre krank. So lange hatten wir den Gang zum Arzt hinausgezögert. Das würde ich heute niemandem raten.</p>
+  <p>Ein halbes Jahr vorher hatte sie angefangen, natürliche Mittel zu nehmen. Es ging ihr langsam besser. Voller Hoffnung erzählten wir ihm davon.</p>
+  <p>Seine Antwort: „Scherzen Sie nicht. Das ist rausgeschmissenes Geld.“</p>
+  <p>Verzweifelt fuhren wir nach Hause.</p>
+  <p>Dann kam der Tag, an dem sie im Rollstuhl sitzen sollte.</p>
+  <p><b>Sie hätte zwei Rollstühle heben können.</b></p>
+  <p>Wir dachten, sie hätte es geschafft. Und dann ging es wieder bergab.</p>
+  <p>Da fing ich an zu suchen. Denn wenn es hoch und runter geht, dann gibt es etwas, das sie krank macht. Und etwas, das ihr hilft. Ich wollte wissen, was. Vielleicht, weil ich sie so liebte.</p>
+  <p>Ich las Bücher, sprach mit Ärzten, probierte vieles aus. „Ich hab's!“, sagte ich zu ihr. „Ich weiß, warum du noch krank bist.“ Und sie machte mit. Zehnmal ging es hoch und wieder runter. Irgendwann war sie müde. „Das hat keinen Sinn“, sagte sie. Und manchmal fragte sie: „Ich bin bestraft. Warum?“</p>
+  <p>Heute sage ich jedem, der so denkt: Keiner ist krank, weil er ein schlechter Mensch ist.</p>
+
+  <h2>Der Fehler, der mich mehr gelehrt hat als alle Bücher</h2>
+  <p>Dann, endlich: Drei Monate lang war sie komplett schmerzfrei.</p>
+  <p>Da dachte ich: Jetzt muss noch das Amalgam aus den Zähnen. Alle zwei Wochen ließen wir eine Füllung entfernen.</p>
+  <p>Nach jedem Zahnarztbesuch lag sie flach. Nach drei Tagen hatte sie sich erholt. Dann kam der nächste Termin. Und wieder lag sie flach.</p>
+  <p>Der Schritt war richtig. Der Zeitpunkt war falsch.</p>
+  <p class="gross"><b>Seitdem weiß ich: Selbst der richtige Schritt kann dir schaden, wenn er zur falschen Zeit kommt.</b></p>
+  <p>Vielleicht ist dir genau das auch passiert. Vielleicht hattest du das Richtige schon in der Hand. Nur zu früh.</p>
+  <p>Wir haben trotz allem weitergemacht. Aber ich fragte nicht mehr: Welches Mittel noch? Ich fragte: Wo fängt es an? Und was kommt zuerst?</p>
+  <p>Nach einigen Jahren war die Frau, die im Rollstuhl sitzen sollte, komplett beschwerdefrei. Ohne Schmerzen. Wieder mitten im normalen Leben.</p>
+  <p>Was ich bei ihr gelernt habe, schrieb ich auf. Mein Buch gibt es heute in 6 Sprachen, über 40.000 Menschen haben es gelesen. Vielen half es. Aber nicht jedem. Also suchte ich weiter und habe es in den nächsten 10 Jahren über 200-mal überarbeitet.</p>
+  <p>Seitdem bin ich diesen Weg mit Tausenden Menschen gegangen. Einige von ihnen musst du noch kennenlernen.</p>
+
+  <h2 id="stimmen">„Unheilbar“, hörte Harry mit 93. Dann war er „wie neu geboren“.</h2>
+  <div class="stimmen">
+    <div class="stimme" id="harry">
+      <div class="bild"><button type="button" class="video" data-clip="/assets/video/harry-kurz.mp4" data-name="Harry kurz" aria-label="Kurzer Ausschnitt: Harry erzählt"><img src="/assets/img/stimme-harry.jpg" alt="Harry im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;50 Sekunden ansehen</span></button><button type="button" class="ganz" data-video="Ve2iHLSzJbY" data-zeit="&amp;start=143&amp;end=948" data-name="Harry">Ganzes Interview ansehen (13&nbsp;Minuten)</button><p class="bildtext">Harry, 103 Jahre alt</p></div>
+      <div><p class="titel">Er konnte vor Schmerzen nicht mehr sprechen</p><p>Harry war 93. „Mir liefen nur noch die Tränen aus den Augen.“ Und was hatten die Ärzte für ihn? „Chronisch, unheilbar, damit müssen Sie leben.“</p><p>Harry sagte: „Ich nicht.“</p><p>Es hat anderthalb Jahre gedauert. Dann „war ich wie neu geboren, konnte alle Gelenke bewegen und das Wort rheumatoide Arthritis wusste ich nicht mehr zu buchstabieren.“</p><p>340 Kilometer bin ich gefahren, um ihn zu besuchen. Da war er 99. Sein Rat an dich: „Wenn du das auch willst, dann nimm dir ein Beispiel. Aber du musst das wollen.“</p><p class="wer"><b>Harry</b>, rheumatoide Arthritis mit 93</p></div>
+    </div>
+    <div class="stimme" id="kyung">
+      <div class="bild"><button type="button" class="video" data-clip="/assets/video/kyung-kurz.mp4" data-name="Kyung kurz" aria-label="Kurzer Ausschnitt: Kyung erzählt"><img src="/assets/img/stimme-kyung.jpg" alt="Kyung im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;40 Sekunden ansehen</span></button><button type="button" class="ganz" data-video="_c4BD3S3wJ0" data-zeit="" data-name="Kyung">Ganzes Interview ansehen</button></div>
+      <div><p class="titel">Eine Dreiviertelstunde, nur um sich anzuziehen</p><p>„Ich hatte streckenweise 5% nur“, sagt Kyung über ihre Kraft. Zum Teil konnte sie sich nicht einmal die Zähne putzen, „weil ich meine Zahnbürste nicht halten konnte“. Über 10.000&nbsp;€ gab sie für Heilpraktiker, Bioresonanz und Heiler aus. Ohne Erfolg.</p><p>Ihr größter Wunsch: mit ihrer kleinen Tochter über eine Blumenwiese rennen. Ich habe sie gefragt, ob er sich erfüllt hat.</p><p>„Ja, schon längst, schon längst.“ … „Ich kann voll rennen. Jetzt hat sie mich natürlich überholt …“ Später war sie „98&nbsp;Prozent schmerzfrei“.</p><p class="wer"><b>Kyung</b>, rheumatoide Arthritis mit 33</p></div>
+    </div>
+  </div>
+  <p>Christiane, Harry und Kyung sind alle Schritt für Schritt vorgegangen, so wie ich es in meinem Buch beschreibe. Aber ein Buch kann dich nichts fragen. Es kennt deine Blutwerte nicht. Es weiß nicht, was du schon alles versucht hast. Und nicht, was passiert ist, bevor es anfing.</p>
+  <p>Kyung hat auch einmal mit mir telefoniert. Dabei dachte sie: „Mensch, sowas bräuchten die Menschen eigentlich …“ So ein Gespräch kannst du jetzt auch haben.</p>
+  <p class="mitte"><a class="knopf" href="#analyse-start">Zeig mir, wie das Gespräch abläuft</a></p>
+  <p>Oder lies weiter. Dann weißt du, warum dir so vieles bisher nicht geholfen hat.</p>
+
+  <h2>Und bei dir? Die ehrliche Zahl: 7 von 10</h2>
+  <p>Ich kann dir nicht versprechen, dass es bei dir genauso läuft wie bei Harry. Jeder Verlauf ist anders. Aber ich kann dir sagen, was ich seit über 20 Jahren erlebe: <b>Etwa 7 von 10 geht es deutlich besser</b>, wenn sie die Schritte für den Körper wirklich durchziehen. Viel weniger Schmerzen, weniger Entzündung. Auch nach 10, 20 oder 30 Jahren Rheuma. Und manche werden ganz schmerzfrei, so wie Christiane und meine Frau.</p>
+  <p>Und die anderen drei? Bei ihnen spielt fast immer die Seele mit. Mit guten Ratschlägen und positivem Denken kommst du da nicht weit. Ich sehe nach, wovon du zu viel hast und was dir fehlt. Manchmal ist es genau das, was du dir nie erlaubt hast: Ruhe statt Pflicht. Oder ein klares Nein. Mein Werkzeug dafür ist der vierpolige Schlüssel.</p>
+  <p><b>Wenn sie dann auch das umsetzen, was ich für Seele und Geist empfehle, sind wir bei 10 von 10. Ohne Ausnahme.</b> Rheuma ist kein Glücksspiel. Es ist ein Ergebnis von bekannten Faktoren.</p>
+  <p>Unterwegs kann es Rückschläge geben, auch noch einmal einen Schub. Und es braucht Zeit: Bei vielen kommt die deutliche Wende nach sechs bis neun Monaten. Das ist lang.</p>
+  <p>Aber wie lange hast du es schon?</p>
+
+  <h2>Die 5 Stellen, an denen es anfängt</h2>
+  <p>In deinem Körper wird jeden Tag zerstört und aufgebaut, auch im Gelenk. Bei rheumatoider Arthritis gewinnt die Zerstörung. Was treibt sie an?</p>
+  <p>Ich lande immer wieder an denselben fünf Stellen. Mindestens drei davon spielen bei fast jedem mit, der zu mir kommt:</p>
+  <ol class="fakten">
+    <li><b>Deine Nieren.</b> Rund 1.700 Liter Blut fließen jeden Tag hindurch. Sie halten es sauber. Gehört hast du von ihnen vielleicht nur, wenn geprüft wird, ob die Medikamente ihnen schaden.</li>
+    <li><b>Deine Leber.</b> Sie wirft raus, was dein Körper nicht mehr braucht, auch Reste von Medikamenten. Eine Fettleber oder intrahepatische Steine bleiben oft ein Leben lang unbemerkt, auch wenn die Werte normal sind.</li>
+    <li><b>Dein Darm.</b> An ihm hängt der größte Teil deines Immunsystems. Flohsamen und Bittersalz leeren ihn nur. Sie reinigen ihn nicht. Und manches, was du isst, rächt sich erst Stunden später. Kein Allergietest zeigt dir das.</li>
+    <li><b>Deine Zähne.</b> Bei den meisten spielen sie nach meiner Erfahrung mit: tote Zähne, altes Amalgam, Entzündungen im Kiefer. Aber du weißt ja, was bei meiner Frau passiert ist, als wir hier zu früh anfingen.</li>
+    <li><b>Deine Seele.</b> Eine Trennung. Ein Todesfall. Zu viel Druck. Immer für alle da und nie Nein gesagt. Eine Studie aus Schweden mit über 100.000 Betroffenen zeigt: Wer an den Folgen von schwerem Stress leidet, bekommt häufiger eine Autoimmunkrankheit.<sup><a href="#quellen">4</a></sup></li>
+  </ol>
+  <p>Und eins hängt am anderen: Der Kummer schlägt auf den Darm. Der Darm belastet die Leber. Das landet in deinem Blut. Und was dein Blut belastet, bekommt auch dein Gelenk ab. Deshalb muss dein Blut sauber sein.</p>
+  <p>Ich schaue auch auf deine Schilddrüse, deine Lymphe und dein Nervensystem. Es bleibt immer dieselbe Frage: Was zerstört bei dir? Und was fehlt, damit dein Körper wieder aufbauen kann?</p>
+  <p class="gross"><b>Welche der fünf Stellen sind es bei dir? Und welche kommt zuerst?</b></p>
   <p class="mitte"><a class="knopf" href="#analyse-start">Ja, ich will wissen, wo es bei mir anfängt</a></p>
 
-  <h2>6 Dinge über rheumatoide Arthritis, die dir kaum einer sagt</h2>
-  <p>Das steht in keinem Beipackzettel. Es ist das, was ich bei Tausenden Menschen mit Rheuma gesehen habe.</p>
-  <ol class="fakten">
-    <li><b>Durch deine Nieren fließen jeden Tag rund 1.700 Liter Blut.</b> Vielleicht kennst du sie nur von den Blutkontrollen, wenn der Arzt schaut, ob die Medikamente ihnen schaden. Dabei halten sie deinen Körper sauber. Auch das wichtigste Basismedikament bei rheumatoider Arthritis scheidet dein Körper zum größten Teil über die Nieren aus. Deshalb schaue ich mir bei jedem die Nieren an, auch wenn die Blutwerte gut sind.</li>
-    <li><b>Deine Leber bildet jeden Tag etwa einen halben bis einen Liter Galle.</b> Mit der Galle scheidet der Körper vieles aus, was er loswerden muss, auch Reste von Medikamenten. Und: Normale Leberwerte im Blut heißen nicht, dass mit Leber und Galle alles in Ordnung ist. Eine Fettleber oder Gallensteine zum Beispiel bleiben oft jahrelang unbemerkt.</li>
-    <li><b>Flohsamen und Bittersalz leeren den Darm. Sie reinigen ihn nicht.</b> Auch eine Colon-Hydro-Therapie erreicht nur den Dickdarm, knapp 2 von rund 8 Metern. Das reicht nicht! Denn am Darm hängt der größte Teil deines Immunsystems.</li>
-    <li><b>Kein Allergietest zeigt dir, was erst Stunden später kommt.</b> Viele Lebensmittel lösen Beschwerden erst 1 bis 12 Stunden nach dem Essen aus. Ein Bluttest findet das nicht. Wie du herausfindest, welche es bei dir sind, zeige ich dir in der Analyse.</li>
-    <li><b>Die meisten Rheumatiker sind nicht übersäuert.</b> Überall liest man das Gegenteil. Deshalb bringt Basenpulver so vielen nichts. Und ein pH-Streifen im Urin sagt darüber nichts aus.</li>
-    <li><b>Bei etwa 7 von 10 Rheumatikern spielen nach meiner Erfahrung die Zähne mit.</b> Alte Amalgamfüllungen, tote Zähne, Entzündungen im Kiefer. Aber Vorsicht: Wer damit zu früh anfängt, kann sich schaden. Du hast ja gelesen, wie es meiner Frau damit ging.</li>
-  </ol>
-
-  <h2>Warum dir dein Rheumatologe das nicht sagt</h2>
-  <p>„Die Ursache kennt man nicht.“ Hast du diesen Satz auch gehört?</p>
+  <h2>Warum dir das bisher keiner gesagt hat</h2>
   <p>Dein Rheumatologe lügt dich nicht an. Er sagt dir, was er gelernt hat.</p>
   <figure class="buchbild"><button type="button" class="video" data-clip="/assets/video/pruefungsbuch.mp4" data-name="Pruefungsbuch" aria-label="Video abspielen: Andreas Sadlowski zeigt das Prüfungsbuch"><img src="/assets/img/pruefungsbuch-rheumatologie.jpg" width="880" height="660" loading="lazy" alt="Andreas Sadlowski hält das Prüfungsbuch „Interdisziplinäre klinische Rheumatologie“ in der Hand"><span class="los">&#9654;&nbsp;30 Sekunden ansehen</span></button><figcaption>Ich mit einem Prüfungsbuch für Rheumatologen: dreieinhalb Kilo, 1.217 Seiten.</figcaption></figure>
-  <p>Mit so einem Buch bereiten sich Ärzte auf die Prüfung zum Rheumatologen vor. Im Teil über die Behandlung stehen 58 Seiten über Medikamente. Über die Seele sind es ganze zwei. Und über Nieren, Leber, Darm oder Zähne gibt es dort kein einziges Kapitel.<sup><a href="#quellen">9</a></sup></p>
-  <p>Genau so sieht dann auch die Behandlung aus. Erst das eine Medikament. Hilft es nicht, kommt das nächste. Und dann wieder das nächste. Und deine Gelenke sind immer noch entzündet.</p>
-  <p>Alle schauen auf deine Werte. Aber wer fragt nach dir?</p>
+  <p>Mit so einem Buch bereiten sich Ärzte auf die Prüfung zum Rheumatologen vor. Im Teil über die Behandlung stehen 58 Seiten über Medikamente. Über die Seele sind es ganze zwei. Und über Nieren, Leber, Darm oder Zähne gibt es dort kein einziges Kapitel.<sup><a href="#quellen">5</a></sup></p>
+  <p>Genau so sieht dann auch die Behandlung aus. Erst das eine Medikament. Hilft es nicht, kommt das nächste. Und deine Gelenke sind immer noch entzündet.</p>
+  <p>Und außerhalb der Praxis? Da hat jeder ein Mittel für dich. Der eine Basenpulver, obwohl die meisten Rheumatiker gar nicht übersäuert sind. Der andere Kurkuma oder Omega-3. Der dritte eine Darmkur oder ein Gerät. <b>Jeder hat ein Mittel. Keiner sagt dir, womit du anfängst.</b></p>
+  <p>Ich sehe es sogar bei Lesern meines Buches: Manche machen dieselbe Kur zehnmal, zwanzigmal. Und es wird nicht besser.</p>
+  <p>Weil es bei ihnen an einer anderen Stelle weiterbrennt. An einem toten Zahn. An einem Lebensmittel, das sie jeden Tag essen. An einem Kummer, über den sie nie gesprochen haben.</p>
+  <p class="gross"><b>Das liegt nicht an dir. Du hast nicht zu wenig getan. Dir hat nur keiner gesagt, wo du anfangen musst.</b></p>
 
-  <h2>14 Fragen, die dir wahrscheinlich noch kein Rheumatologe gestellt hat</h2>
+  <h2>14 Fragen (dies ist nur ein winziger Auszug von wichtigen Fragen), die dir wahrscheinlich noch kein Rheumatologe gestellt hat</h2>
   <p>Die erste ist die wichtigste:</p>
   <p class="frage1"><b>1. Was ist passiert, bevor es anfing?</b></p>
-  <p>Eine Trennung. Mutter oder Vater stirbt. Zu viel Druck bei der Arbeit. Und dann bricht es aus. Das erlebe ich immer wieder. Kyung hatte gerade einen neuen Job. Von 14 Neuen blieb sie als Einzige übrig. „Enormen psychischen Stress“ hatte sie da, sagt sie im Interview. Im selben Herbst ging es richtig los.</p>
+  <p>Eine Trennung. Mutter oder Vater stirbt. Zu viel Druck bei der Arbeit. Und dann bricht es aus. Das erlebe ich immer wieder. Kyung hatte gerade einen neuen Job. Von 14 Neuen blieb sie als Einzige übrig. „Enormen psychischen Stress“ hatte sie da. Im selben Herbst ging es richtig los.</p>
   <p>Und so geht es weiter:</p>
   <ol class="punkte" start="2">
     <li>Frierst du oft? Und hast du selten Durst?</li>
     <li>Was hast du in den Stunden vor deinem letzten Schub gegessen? Worauf hast du ständig Heißhunger?</li>
     <li>Wie lange sitzt du auf der Toilette?</li>
     <li>Hast du tote oder wurzelbehandelte Zähne? Alte Füllungen aus Amalgam?</li>
-    <li>Wie gut arbeiten deine Nieren und deine Leber wirklich? Auch wenn die Blutwerte gut aussehen?</li>
+    <li>Wie gut arbeiten deine Nieren und deine Leber wirklich? Auch wenn die Werte „in Ordnung“ sind?</li>
     <li>Hast du irgendwo eine Zyste? Oder Mandeln, die sich immer wieder entzünden?</li>
-    <li>Bist du je auf Parasiten untersucht worden?</li>
+    <li>Bist du je auf Parasiten untersucht worden? Und ist dir bewusst, dass Antiparasitenkuren nichts bringen?</li>
     <li>Was atmest du jeden Tag ein? Holzschutzmittel, Duftstecker, Insektenspray?</li>
     <li>Schluckst du alles hinunter? Oder explodierst du schnell?</li>
     <li>Bist du immer für alle da und kannst nicht Nein sagen?</li>
@@ -280,126 +297,99 @@ sup a{color:#0F766E;text-decoration:none}
     <li>Welche Sorge nimmst du abends mit ins Bett?</li>
     <li>Glaubst du selbst noch daran, dass es besser werden kann?</li>
   </ol>
-  <p><b>Hat er dich das gefragt? Auch nur eine davon?</b></p>
-  <p>Ich frage dich das. Und noch viel mehr. Mein Buch und meine über 50 Coaching-Briefe sind voll davon. Denn meistens ist es nicht nur eine Ursache. Eins hängt am anderen: Der Kummer schlägt auf den Darm. Der Darm belastet die Leber. Und spüren tust du es im Gelenk.</p>
-  <p class="gross"><b>Dein Rheumatologe hat gelernt, welches Medikament als Nächstes kommt. Ich habe 20 Jahre lang gelernt, die Ursachen herauszufinden und genau dort anzusetzen.</b></p>
-  <p>Es ist wie beim Auto. Der Kfz&#8209;Meister kennt jede Schraube. Wenn der Motor streikt, brauchst du ihn. Aber das Fahren bringt er dir nicht bei. Dafür gibt es den Fahrlehrer. Der setzt sich neben dich und zeigt dir, wie du selbst fährst.</p>
-  <p>Dein Rheumatologe ist der Kfz&#8209;Meister. Ich bin der Fahrlehrer. In der Analyse sitze ich neben dir. Wir gehen deine Antworten durch und schauen, wo es bei dir anfängt. Damit du das Steuer wieder selbst in der Hand hast.</p>
-  <p class="mitte"><a class="knopf" href="#analyse-start">Ja, stell mir die richtigen Fragen</a></p>
+  <p><b>Hat dir schon mal jemand auch nur eine dieser Fragen gestellt?</b></p>
+  <h2>Weshalb der Rheumatologe nicht heilen kann</h2>
+  <p>Stell dir vor, du willst Auto fahren lernen. Der Kfz&#8209;Meister kennt jede Schraube im Motor. Aber das Fahren bringt dir der Fahrlehrer bei. Er setzt sich neben dich, bis du es selbst kannst.</p>
+  <p>Dein Rheumatologe ist wie der Kfz&#8209;Meister. Er kennt jede Entzündung und jedes Medikament. Aber wie du wieder gesund wirst, das hat er nie gelernt. Darum sagt er: „Unheilbar, damit müssen Sie leben.“</p>
+  <p class="gross"><b>Ich bin der Fahrlehrer. Ich zeige dir, wie du wieder fahren kannst. Wie du gesund werden kannst und wie du wieder glücklich wirst.</b></p>
 
-  <h2>Warum dir bisher nichts richtig geholfen hat</h2>
-  <p>Und außerhalb der Praxis? Da verkaufen dir die meisten ein Mittel. Der eine Basenpulver. Der andere Kurkuma oder Omega-3. Der dritte eine Darmkur, eine Parasitenkur oder ein Gerät.</p>
-  <p>Keiner schaut auf das Ganze. Keiner sagt dir, was zuerst kommt. Und keiner sagt dir, was du weglassen kannst.</p>
-  <p>So kommen viele zu mir, die Tausende Euro ausgegeben haben. Auch Kyung. Sie hat über 10.000 € für Heilpraktiker, Naturheilärzte, Bioresonanz und Heiler ausgegeben. Ohne Erfolg. Christiane kam in zwei Jahren auf rund 4.500 €, auch für Nahrungsergänzung und Physiotherapie. Über die Ärztinnen, die sie privat bezahlt hat, sagt sie: „die haben mich nach den Behandlungen niemals gefragt, wie ist es denn jetzt?“</p>
-  <p><b>Das liegt nicht an dir.</b> Du hast nicht zu wenig getan. Du hast Dinge getan, die nicht an den Anfang gehen. Oder die richtigen zur falschen Zeit.</p>
-
-  <p>Und noch etwas sehe ich immer wieder, auch bei meinen eigenen Lesern: Manche machen dieselbe Kur zehnmal, zwanzigmal. Und es wird nicht besser. Mehr vom Gleichen hilft dann nicht. Dann wird an einer Stelle aufgebaut, und an einer anderen geht die Zerstörung weiter. An den Zähnen. Bei einem Lebensmittel, das du jeden Tag isst. Oder bei etwas, das dich seit Jahren belastet. Das findest du nur, wenn jemand deinen ganzen Fall ansieht.</p>
-
-  <h2>Und was ist mit deinen Medikamenten?</h2>
-  <p>Das ist die Frage, die mir am häufigsten gestellt wird. Deshalb sage ich dir gleich offen, wie ich das sehe.</p>
-  <p>Wie gesagt: Ich bin kein Arzt. Ich sage dir nicht, dass du deine Medikamente absetzen sollst. Viele brauchen sie. Und viele sind froh, dass es sie gibt.</p>
-  <p>Aber ich weiß, wovor du Angst hast. Vor den Nebenwirkungen für Leber, Nieren und Blutwerte. Davor, dass du die Medikamente nie wieder loswirst. Davor, dass du den richtigen Moment verpasst.</p>
-  <p>Christiane ging es genauso. Im Krankenhaus sagte ihr der Arzt, sie müsse ein starkes Rheuma-Medikament nehmen.</p>
-  <div class="fall"><p>„… da habe ich wirklich geweint.“ Später sagte ihre Rheumaärztin: „diese Spritze werden Sie nie mehr los“.</p></div>
-  <p>Heute sagt sie im Interview: „… ich habe keine Schmerzen mehr, ich nehme keine Medikamente mehr.“ Ihre Rheumaärztin schrieb ihr: „völlig unauffällige Blutwerte“.</p>
-  <p>Aber sie sagt auch: „Ich hatte einmal zu früh einen Auslassversuch gemacht und hatte es wirklich bitter bereut, weil ich extreme Schmerzen in der Nacht bekam.“</p>
-  <p>Darum: Setz nie etwas auf eigene Faust ab. Viele meiner Kunden brauchten mit der Zeit weniger. Sie haben die Dosis dann Schritt für Schritt verringert, nie auf einen Schlag, und immer mit ihrem Arzt.</p>
-  <p>In der Analyse sage ich dir, was ich bei Menschen in deiner Lage erlebt habe. Damit du mit deinem Arzt auf Augenhöhe sprechen kannst.</p>
-
-  <h2>Was dich ehrlich erwartet</h2>
-  <p>Ich will dir nichts vormachen. Deshalb sage ich dir auch, was nicht so schön ist.</p>
-  <ul class="punkte">
-    <li><b>Es geht nicht von heute auf morgen.</b> Rechne nicht in Wochen, sondern in Monaten. Bei vielen kommt die deutliche Wende nach einem halben bis dreiviertel Jahr.</li>
-    <li><b>Es gibt Rückschläge.</b> Auch unterwegs kann noch ein Schub kommen. Das heißt nicht, dass alles umsonst war. Aber genau an solchen Stellen geben viele auf. Deshalb sage ich dir in der Analyse vorher, was dich erwartet und was du dann tust. Bei einem starken Schub gehört natürlich auch dein Arzt dazu.</li>
-    <li><b>Der Körper allein reicht nicht bei jedem.</b> Nach meiner Erfahrung geht es etwa 7 von 10 deutlich besser, wenn sie die Schritte für den Körper konsequent umsetzen: viel weniger Schmerzen, weniger Entzündung. Bei den anderen spielt fast immer die Seele oder der Geist mit. Da reicht es nicht, über alles zu reden oder positiv zu denken. Ich arbeite hier mit meinem vierpoligen Schlüssel: In jedem Menschen wirken vier Hauptkräfte, und jede kann aufbauen oder zerstören. Ich finde heraus, wo bei dir eine Seite dauerhaft überwiegt und die andere zu kurz kommt. Dann setzen wir gezielt an den richtigen Stellen an. Dabei geht es nicht immer darum, ein besserer Mensch zu werden. Manchmal fehlt gerade das, was du dir nie erlaubt hast: Ruhe statt Pflicht. Oder ein klares Nein. Das ist Arbeit, und nicht jeder ist dazu bereit.</li>
-    <li><b>Du musst selbst etwas tun.</b> Eine Wunderpille gibt es nicht. Wer nur schlucken und abwarten will, ist bei mir falsch.</li>
-  </ul>
-  <div class="fall"><p>Kyung sagt es so: „Rheuma, wenn man es so hatte wie ich, ist nicht in wenigen Monaten in den Griff zu bekommen. Das muss man aber auch wissen. Aber nicht zum demotivieren, sondern dranbleiben. Einfach immer dranbleiben. Halbes Jahr tut sich auf alle Fälle schon eine Verbesserung.“</p></div>
-
-  <h2 id="analyse-start">Niemand braucht <span class="nw">60 Minuten Gespräch.</span> <span class="nw">Du willst wieder</span> <span class="nw">schmerzfrei leben.</span></h2>
+  <h2 id="analyse-start">Du willst wieder schmerzfrei leben. In 60 Minuten finden wir heraus, wo es bei dir anfängt.</h2>
   <p>Du willst nachts durchschlafen. Du willst morgens eine Flasche aufmachen, und es tut nicht weh. Du willst für Samstag zusagen und am Samstag auch hingehen.</p>
   <p>Und du willst nicht länger raten. Mal dieses Mittel, mal jenes. Und jedes Mal wieder hoffen.</p>
-  <p class="gross">Dafür gibt es die <b>Persönliche Rheuma-Analyse</b>. Danach weißt du, wo es bei dir anfängt. Und du hast deinen Plan für den Weg in die Schmerzfreiheit: Das kommt zuerst. Das kommt danach. Und das kannst du dir sparen.</p>
-  <p>Im Grunde ist es eine Dekonstruktion deines Falls: Wir nehmen ihn Ebene für Ebene auseinander und schauen, wo bei dir zerstört wird und was fehlt, damit dein Körper wieder aufbauen kann.</p>
-
-  <p>Den Weg kenne ich. Deinen Fall noch nicht. Wie schnell du vorgehst, was bei dir noch mitspielt und was du weglassen kannst, ist bei jedem anders. Genau das finden wir zusammen heraus.</p>
-  <p>Beim Arzt hast du oft nur ein paar Minuten. Das ist nicht seine Schuld. Er hat zu viele Patienten, und ein langes Gespräch bezahlt ihm die Krankenkasse kaum. Ich nehme mir für dich die Zeit, die so ein Fall braucht: 60 Minuten. Ich höre zu, ich erkläre dir alles, und du kannst jede Frage stellen. Deinen Termin wählst du direkt nach der Buchung selbst aus, oft schon für die nächsten Tage.</p>
-  <p>Die Analyse ersetzt nicht deinen Arzt. Sie ergänzt ihn. So läuft sie ab:</p>
+  <p>Viele schreiben mir deshalb dieselbe Frage: <b>„Was würdest du an meiner Stelle tun?“</b></p>
+  <p>Darauf gibt es keine Antwort, die für alle passt. Aber es gibt eine für dich. Die finden wir in der <b>Persönlichen Rheuma-Analyse</b>. 60 Minuten. Nur du, ich und dein Fall. Ich nehme ihn auseinander, Stück für Stück, bis wir die Stelle finden, an der es anfängt.</p>
+  <p>Danach kannst du diese fünf Sätze zu Ende sprechen:</p>
+  <ul class="saetze">
+    <li>„Bei mir fängt es an bei …“</li>
+    <li>„Morgen früh beginne ich mit …“</li>
+    <li>„Diese Mittel kaufe ich nicht mehr: …“</li>
+    <li>„Beim nächsten Schub mache ich als Erstes …“</li>
+    <li>„Meinen Arzt frage ich beim nächsten Termin …“</li>
+  </ul>
+  <p>Fehlt dir danach auch nur einer davon, sag es mir. Dann bekommst du dein Geld zurück.</p>
+  <p>So läuft es ab:</p>
   <div class="kasten">
-    <div class="schritt"><b class="nr">Schritt 1</b><p><b>Du schickst mir, was du hast.</b><br>Blutwerte und Befunde, wenn du welche hast. Dazu alles, was du einnimmst und schon ausprobiert hast. Ich arbeite alles durch, bevor wir sprechen. Alles bleibt vertraulich.</p></div>
-    <div class="schritt"><b class="nr">Schritt 2</b><p><b>Wir sprechen 60 Minuten über deinen Fall.</b><br>Ich stelle dir die Fragen, die dir bisher keiner gestellt hat. Bei mir in Königswinter bei Bonn, per Video oder am Telefon. Du suchst es dir aus. Ohne Aufpreis.</p></div>
-    <div class="schritt"><b class="nr">Schritt 3</b><p><b>Du bekommst deinen Plan.</b><br>Am Ende weißt du, womit du anfängst, was danach kommt und was du weglassen kannst. Passend zu deinem Geldbeutel.</p></div>
-    <div class="schritt"><b class="nr">Schritt 4</b><p><b>Nach 4 Wochen sprechen wir noch einmal.</b><br>15 Minuten, ohne Aufpreis. Christianes Ärztinnen haben nach den Behandlungen nie gefragt, wie es ihr geht. Ich frage dich. Was hat gut geklappt? Wo hakt es? Und was ist dein nächster Schritt? Den Termin machen wir am Ende der Analyse gleich fest.</p></div>
-    <div class="fall"><p>Kyung hat vor Jahren einmal mit mir telefoniert. Im Interview sagt sie dazu: „… einmal habe ich mit dir vor fünf Jahren telefoniert und dachte mir, Mensch, sowas bräuchten die Menschen eigentlich …“</p></div>
+    <div class="schritt"><b class="nr">Schritt 1</b><p><b>Du schickst mir, was du hast.</b><br>Blutwerte, Befunde und alles, was du einnimmst und schon probiert hast. Ein Foto mit dem Handy reicht. Ich lese alles selbst, bevor wir sprechen. Und es bleibt vertraulich.</p></div>
+    <div class="schritt"><b class="nr">Schritt 2</b><p><b>Wir sprechen 60 Minuten.</b><br>Wir gehen die fünf Stellen durch, eine nach der anderen. Am Telefon, per Video oder bei mir in Königswinter bei Bonn. Setz ruhig jemanden dazu, dem du vertraust. Vier Ohren hören mehr als zwei. Und wenn deine Finger nicht wollen, schreibt der andere mit.</p></div>
+    <div class="schritt"><b class="nr">Schritt 3</b><p><b>Du bekommst deinen Plan.</b><br>Das kommt zuerst. Das kommt danach. Das brauchst du dafür. Und das kannst du dir sparen. Passend zu deinem Fall und zu deinem Alltag.</p></div>
+    <div class="schritt"><b class="nr">Schritt 4</b><p><b>Nach 4 Wochen frage ich nach.</b><br>Bei Christiane hat nach den Behandlungen nie jemand nachgefragt. Ich frage dich: Was hat geklappt? Wo hakt es? Was ist dein nächster Schritt? 15 Minuten, ohne Aufpreis.</p></div>
+    <p>45 Minuten Beratung kosten bei mir sonst 180&nbsp;€. Hier bekommst du 60 Minuten, deinen Plan und das Nachgespräch für <b>67&nbsp;€</b>.</p>
     <p class="mitte"><a class="knopf" data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Ja, ich will meinen Plan – für 67&nbsp;€</a><br><span class="klein">Mit 30 Tagen Geld-zurück-Garantie nach dem Gespräch</span></p>
+    <p class="mitte">Oder ruf an, wir helfen dir beim Buchen:<br><a class="tel" href="tel:+4922232959599" data-tel>02223 2959599</a> <span class="klein nw">(Mo–Fr, 9–17&nbsp;Uhr)</span></p>
   </div>
 
-  <h2>Was du davon hast</h2>
+  <h2>Und deine Medikamente? Du musst nichts absetzen.</h2>
+  <p>Nicht für das Gespräch und nicht für meinen Weg. Christiane nahm ihre Spritze am Anfang auch weiter.</p>
+  <p>Ich weiß, wovor du Angst hast: dass sie dir auf Leber und Nieren gehen. Und dass du sie nie wieder loswirst. Viele meiner Kunden brauchten mit der Zeit weniger, Schritt für Schritt und zusammen mit ihrem Arzt.</p>
+  <p>Und weil sich nicht alles miteinander verträgt, will ich vorher wissen, was du nimmst.</p>
+
+  <h2>Buch diese Analyse nicht, wenn …</h2>
   <ul class="punkte">
-    <li><b>Du kennst deinen Weg in die Schmerzfreiheit.</b> Ich sage dir, was ich an deiner Stelle tun würde. Schritt für Schritt, in der richtigen Reihenfolge. Du kannst morgen früh anfangen.</li>
-    <li><b>Du hörst auf zu raten.</b> Du weißt, wo deine rheumatoide Arthritis bei dir anfängt: wo zerstört wird, wo zu wenig aufgebaut wird und welche der 5 Ursachen mitspielen – Nieren, Leber, Darm, Zähne oder Seele.</li>
-    <li><b>Du wirfst kein Geld mehr weg.</b> Ich sage dir, welche deiner Kapseln, Pulver und Tees du weglassen kannst.</li>
-    <li><b>Der nächste Schub trifft dich nicht mehr unvorbereitet.</b> Du weißt vorher, was du dann tust.</li>
-    <li><b>Du redest beim Arzt mit.</b> Du verstehst, was deine Blutwerte über deine Organe verraten, wie mein Weg zu deinen Medikamenten passt und was du mit deinem Arzt besprechen solltest.</li>
-    <li><b>Du ersparst dir den Fehler, den wir gemacht haben.</b> Du erfährst, welcher gut gemeinte Schritt bei dir zur falschen Zeit schaden kann, zum Beispiel beim Zahnarzt.</li>
-    <li><b>Du gibst nicht auf halber Strecke auf.</b> Du weißt, wo die meisten hängen bleiben und wie du weitermachst, wenn es dich trifft.</li>
-    <li><b>Du verstehst, was an dir zehrt.</b> Wir schauen, welche Kräfte in deiner Seele aufbauen und welche zerstören. Und wo du gezielt ansetzt.</li>
-    <li><b>Du erlebst keine böse Überraschung.</b> Was dein Plan kostet, weißt du vorher.</li>
+    <li>… du eine Wunderpille suchst. Ich habe keine.</li>
+    <li>… du in vier Wochen fertig sein willst. Rechne mit Monaten.</li>
+    <li>… alles so bleiben soll, wie es ist. Dein Essen, dein Alltag, dein Ja zu allem.</li>
+    <li>… du willst, dass ich für dich fahre. Ich sitze neben dir. Am Steuer sitzt du.</li>
   </ul>
+  <p>Für alle anderen gilt, was Harry sagt: „Aber du musst das wollen.“</p>
 
   <h2>Ich weiß, was du jetzt denkst</h2>
-  <p>Du denkst vielleicht: „Das klingt gut. Aber das haben mir schon viele erzählt.“</p>
-  <p>Du hast recht, vorsichtig zu sein. Hier sind die Fragen, die mir Menschen mit rheumatoider Arthritis am häufigsten stellen.</p>
-  <p class="frage"><b>„Ist das wieder so ein Heilsversprechen?“</b><br>Nein. Ich verspreche dir keine Heilung. Ich verspreche dir, dass du nach 60 Minuten weißt, wo du stehst und was du als Nächstes tust. Und wenn nicht, bekommst du dein Geld zurück.</p>
-  <p class="frage"><b>„Du bist kein Arzt. Warum soll ich auf dich hören?“</b><br>Stimmt, ich bin kein Arzt. Ich bin der Fahrlehrer. Gelernt habe ich nicht an der Universität, sondern bei meiner Frau, jahrelang, Tag und Nacht. Und danach mit Tausenden Menschen. Dein Arzt behandelt dich weiter. Ich nehme mir 60 Minuten für die Frage, woher es bei dir kommt. Glauben musst du mir nichts: Bringt dir das Gespräch nichts, bekommst du dein Geld zurück.</p>
-  <p class="frage"><b>„Geht das auch, wenn ich starke Medikamente oder Spritzen nehme?“</b><br>Ja. Du musst für das Gespräch und für meinen Weg nichts absetzen. Worauf du dabei achten musst, sage ich dir in der Analyse.</p>
-  <p class="frage"><b>„Mein Arzt will mir ein neues Medikament geben. Soll ich es nehmen?“</b><br>Diese Entscheidung kann ich dir nicht abnehmen. Sie gehört dir und deinem Arzt. Aber ich sage dir offen, was ich in solchen Fällen erlebt habe. Damit du gut entscheiden kannst.</p>
-  <p class="frage"><b>„Ich habe doch schon alles probiert.“</b><br>Das sagen fast alle. Dann sehe ich mir an, was sie wirklich gemacht haben. Meistens fehlt nicht noch ein Mittel mehr. Es fehlt die richtige Reihenfolge. Und es fehlen die richtigen Mittel. Mittel, die wirklich etwas tun, statt nur gut zu klingen.</p>
-  <p class="frage"><b>„Ich habe das seit vielen Jahren, oder ich bin schon älter. Ist es für mich zu spät?“</b><br>Ich kann dir nicht versprechen, dass alles wieder wird wie früher. Aber ich habe zu oft erlebt, wie Menschen nach 10, 20 oder 30 Jahren Rheuma noch deutlich besser wurden, um „zu spät“ zu sagen. Harry, mein ältester Kunde, war 93, als das Rheuma kam. Nach anderthalb Jahren konnte er wieder alle Gelenke bewegen. <a class="sprung" href="#harry">Hier erzählt er es selbst.</a></p>
-  <p class="frage"><b>„Ich habe schon so viel Geld ausgegeben.“</b><br>Genau deshalb. Die Analyse zeigt dir auch, wofür du kein Geld mehr ausgeben musst.</p>
-  <p class="frage"><b>„Ich wohne weit weg oder kann nicht gut reisen.“</b><br>Dann sprechen wir per Video oder einfach am Telefon. Ohne Aufpreis.</p>
-  <p class="frage"><b>„Ich bin im Internet nicht so fit.“</b><br>Ruf einfach an, Montag bis Freitag von 9 bis 17&nbsp;Uhr: <a class="tel" href="tel:+4922232959599" data-tel>02223 2959599</a>. Wir helfen dir weiter.</p>
-  <p class="frage"><b>„Und danach willst du mir etwas verkaufen?“</b><br>Ich biete auch eigene Mittel an, das sage ich dir offen. Aber du musst nichts davon kaufen. Dein Plan gehört dir, egal was du danach machst.</p>
-  <p class="frage"><b>„Warum kostet das nur 67 €?“</b><br>Weil ich will, dass du mich kennenlernst, ohne etwas zu riskieren. Wenn du danach mit mir weitermachen willst, sprechen wir offen darüber. Wenn nicht, hast du trotzdem deinen Plan.</p>
+  <p class="frage"><b>„Das klingt gut. Aber das haben mir schon viele erzählt.“</b><br>Und du hast jedes Mal bezahlt, auch wenn es nichts gebracht hat. Bei mir nicht. Kann ich dir nicht helfen, sage ich dir das. Und du bekommst deine 67&nbsp;€ zurück. Das Risiko habe ich.</p>
+  <p class="frage"><b>„Warum kostet das nur 67&nbsp;€?“</b><br>Du kennst mich noch nicht. Und du bist oft genug enttäuscht worden. Deshalb sollst du wenig riskieren. Dafür lese ich deine Unterlagen, wir sprechen 60 Minuten, du bekommst deinen Plan, und nach 4 Wochen frage ich nach. Kein Abo.</p>
+  <p class="frage"><b>„Wie willst du am Telefon herausfinden, woher mein Rheuma kommt?“</b><br>Bei meiner Frau habe ich Jahre gebraucht. Diese Jahre musst du nicht noch einmal gehen. Heute weiß ich, wo ich zuerst hinschaue. Deine Blutwerte sind nur ein Teil davon. Genauso wichtig ist, was du schon versucht hast und was davon geholfen hat. Und was vor dem ersten Schub war. Das steht auf keinem Laborzettel. Danach frage ich dich.</p>
+  <p class="frage"><b>„Du bist kein Arzt. Warum soll ich auf dich hören?“</b><br>Stimmt. Und dein Arzt behandelt dich weiter. Aber meine Frau sollte im Rollstuhl sitzen. Und sie wurde komplett beschwerdefrei. Seitdem auch unzählige andere, denen ich geholfen habe. Seitdem stelle ich die Frage, für die beim Arzt keine Zeit ist!</p>
+  <p class="frage"><b>„Ich habe doch schon alles probiert.“</b><br>Das sagen fast alle. Dann sehe ich mir an, was sie wirklich gemacht haben und in welcher Reihenfolge. Meistens fehlt nicht noch ein Mittel. Es fehlt der richtige Anfang.</p>
+  <p class="frage"><b>„Ich habe das seit 20 Jahren. Und jung bin ich auch nicht mehr. Ist es zu spät?“</b><br>Was im Gelenk zerstört ist, kann ich dir nicht zurückgeben. Aber ich habe oft erlebt, dass es Menschen nach 10, 20 oder 30 Jahren Rheuma noch deutlich besser ging. Und zum Alter: Harry war 93.</p>
+  <p class="frage"><b>„Ich bin im Internet nicht so fit.“</b><br>Ruf einfach an, Montag bis Freitag von 9 bis 17&nbsp;Uhr: <a class="tel" href="tel:+4922232959599" data-tel>02223 2959599</a>. Wir helfen dir beim Buchen. Und für das Gespräch reicht ein ganz normales Telefon.</p>
 
-  <h2>Warum ich nur 10 Analysen pro Woche mache</h2>
-  <p>Ich mache jede Analyse selbst. Ich lese deine Unterlagen selbst, und ich spreche selbst mit dir. Das kann ich an niemanden abgeben.</p>
-  <p>Deshalb mache ich höchstens 10 Analysen pro Woche. Wer zuerst bucht, sucht sich zuerst seinen Termin aus.</p>
-  <p>Und warte nicht zu lange. Solange die Entzündung läuft, geht die Zerstörung in deinen Gelenken weiter. Manche Schäden gehen nicht mehr zurück. Meine Frau und ich haben vier Jahre gezögert. Das würde ich heute nicht mehr tun.</p>
-
-  <h2>Rechne kurz mit mir</h2>
-  <p>Was gibst du jeden Monat für Kapseln, Pulver und Tees aus? 30 €? 80 €? Mehr? Schon bei 50 € im Monat sind das in zehn Jahren 6.000 €. Und die Ursache ist immer noch da.</p>
-  <p>Wenn die Analyse dir nur zeigt, dass du ein oder zwei dieser Mittel weglassen kannst, hat sie sich in wenigen Monaten bezahlt gemacht. Und du hast dazu deinen Plan.</p>
-  <p>Erinnerst du dich? Kyung hat über 10.000 € ausgegeben, Christiane rund 4.500 €. Deine Analyse kostet 67&nbsp;€.</p>
+  <h2>Und hält das auch? Bei Helga seit über zehn Jahren</h2>
+  <div class="stimmen">
+    <div class="stimme" id="helga">
+      <div class="bild"><button type="button" class="video" data-clip="/assets/video/helga-kurz.mp4" data-name="Helga kurz" aria-label="Kurzer Ausschnitt: Helga erzählt"><img src="/assets/img/stimme-helga.jpg" alt="Helga im Interview" width="640" height="360" loading="lazy"><span class="los">&#9654;&nbsp;45 Sekunden ansehen</span></button><button type="button" class="ganz" data-video="8HnKeyh_gpI" data-zeit="" data-name="Helga">Ganzes Interview ansehen</button></div>
+      <div><p class="titel">Vierter Stock, kein Fahrstuhl</p><p>2012 kam Helga kaum noch aus dem Bett. „Ich musste mich hochdrücken, ganz langsam, weil meine gesamte Wirbelsäule entzündet war.“ Sie bekam ein Medikament nach dem anderen. Davon bekam sie Magenschmerzen, und ihre Leberwerte schossen in die Höhe.</p><p>„Die Medikamente habe ich im Januar 2013 abgesetzt“, sagt sie. Sie wollte ihre Organe nicht schädigen. Dann ging sie meinen Weg, bis Weihnachten. Nach etwa fünf Monaten ging es ihr schon deutlich besser.</p><p><b>Seitdem hatte sie keinen akuten Rheumaschub mehr.</b> Das sind über zehn Jahre. Heute ist sie 67, macht Kraftsport und reitet.</p><p class="wer"><b>Helga</b>, Schuppenflechten-Rheuma</p></div>
+    </div>
+  </div>
+  <p>Vielleicht denkst du jetzt: Die hat er doch bezahlt. Nein. Ich bezahle niemanden dafür. Und Helga habe ich auch nichts versprochen. Sie sagt: „Ich gebe das Interview, weil ich total dahinter stehe.“</p>
 
   <h2>30 Tage Garantie: Bringt es dir nichts, bekommst du deine 67&nbsp;€ zurück</h2>
   <div class="kasten">
-    <p>Heilung kann dir niemand garantieren, auch kein Arzt. Aber ich garantiere dir, dass sich unser Gespräch für dich lohnt.</p>
-    <p><b>Wenn du nach unserem Gespräch sagst, es hat dir nichts gebracht, bekommst du deine 67&nbsp;€ zurück.</b> Dafür hast du nach dem Gespräch 30 Tage Zeit. Du kannst also in Ruhe anfangen und dann entscheiden. Eine kurze E-Mail oder ein Anruf genügt, du musst nichts begründen. Und deinen Plan darfst du trotzdem behalten.</p>
+    <p>Wenn du nach unserem Gespräch sagst, es hat dir nichts gebracht, bekommst du dein Geld zurück. Dafür hast du 30 Tage Zeit. Du kannst also in Ruhe anfangen und dann entscheiden. Eine kurze E-Mail oder ein Anruf genügt. Du musst nichts begründen. Und deinen Plan darfst du trotzdem behalten.</p>
   </div>
 
+  <h2>Deine Gelenke warten nicht</h2>
+  <p>Solange die Entzündung läuft, geht die Zerstörung weiter. Und das Suchen ist teuer: Christiane gab in zwei Jahren rund 4.500&nbsp;€ aus, Kyung über 10.000&nbsp;€. Gebracht hat es beiden nichts.</p>
+  <p>Auf den Rheumatologen wartest du Monate. Buchst du heute, nehme ich mir schon in den nächsten Tagen Zeit für dich.</p>
+  <p>Ich mache jede Analyse selbst, deshalb sind es höchstens 10 pro Woche. Sind die vergeben, musst du auf die nächste Woche warten.</p>
+
   <h2>Du hast jetzt zwei Möglichkeiten</h2>
-  <p>Du kannst diese Seite schließen und weitermachen wie bisher. Das nächste Mittel, die nächste Hoffnung, die nächste Enttäuschung. Und vielleicht suchst du in einem Jahr immer noch nachts im Internet nach einer Antwort.</p>
+  <p>Du kannst weitermachen wie bisher. Dann kommt das nächste Mittel, die nächste Hoffnung, die nächste Enttäuschung. Und in einem Jahr suchst du immer noch.</p>
   <p>Oder du fängst heute an.</p>
-  <p>Stell dir denselben Tag in einem Jahr vor. Du wachst auf und bist schmerzfrei. Du hast die ganze Nacht geschlafen. Du machst eine Flasche auf und denkst nicht einmal darüber nach. Eine Freundin fragt: „Kommst du am Samstag mit?“ Und du sagst einfach Ja.</p>
+  <p>Stell dir denselben Tag in einem Jahr vor. Du wachst auf, und nichts tut weh. Du hast die ganze Nacht geschlafen. Du machst eine Flasche auf und denkst nicht einmal darüber nach. Dein Enkel streckt die Arme aus, und du hebst ihn hoch. Eine Freundin fragt: „Kommst du am Samstag mit?“ Und du sagst einfach Ja.</p>
   <p>Kyung hatte ihre Blumenwiese vor Augen. Was ist es bei dir?</p>
-  <p>Versprechen kann dir das niemand. Es braucht Monate, und du musst selbst etwas tun. Aber solange du nicht weißt, wo es bei dir anfängt, bleibt es beim Raten. Damit machen wir Schluss.</p>
-  <p>Das Schlimmste, was dir passieren kann: Du hast eine Stunde mit mir gesprochen und bekommst deine 67&nbsp;€ zurück.</p>
+  <p>Ja, es dauert Monate. Und du musst selbst etwas tun. <b>Aber du weißt endlich, wo du anfangen musst.</b></p>
 
   <div class="angebot" id="buchen">
-    <h2>Deine Persönliche Rheuma-Analyse</h2>
-    <p class="wofuer">Dein erster Schritt in die Schmerzfreiheit</p>
+    <h2>Dein erster Schritt in die Schmerzfreiheit</h2>
+    <p class="wofuer">Deine Persönliche Rheuma-Analyse mit Andreas Sadlowski</p>
     <ul>
-      <li>Du weißt, wo deine rheumatoide Arthritis bei dir anfängt und was ich an deiner Stelle als Erstes tun würde</li>
-      <li>Dein Plan: womit du anfängst, was danach kommt, was du weglassen kannst</li>
-      <li>Dein Plan passt zu deinem Geldbeutel, und du musst danach nichts weiter kaufen</li>
-      <li>Ich arbeite deine Blutwerte, Befunde und bisherigen Mittel vorher durch</li>
-      <li>60 Minuten mit mir persönlich: vor Ort in Königswinter bei Bonn, per Video oder am Telefon</li>
-      <li><b>Nachgespräch nach 4 Wochen:</b> 15 Minuten, ohne Aufpreis</li>
+      <li>Du weißt, welche der fünf Stellen es bei dir sind und wo du anfängst</li>
+      <li>Dein Plan: was zuerst kommt, was danach und was du dir sparen kannst</li>
+      <li>Ich lese vorher deine Blutwerte, deine Befunde und alles, was du schon probiert hast</li>
+      <li>60 Minuten mit mir persönlich: am Telefon, per Video oder in Königswinter bei Bonn</li>
+      <li><b>Nach 4 Wochen frage ich nach:</b> 15 Minuten, ohne Aufpreis</li>
       <li>30 Tage Geld-zurück-Garantie nach dem Gespräch</li>
     </ul>
     <p class="preis">67 €</p>
-    <p class="preis-klein">einmalig, inklusive Mehrwertsteuer</p>
+    <p class="preis-klein">einmalig, inklusive Mehrwertsteuer, kein Abo</p>
     <div class="plaetze"><p>Höchstens 10 Analysen pro Woche, weil ich jede selbst mache.</p></div>
     <a class="knopf" data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Ja, ich will wieder schmerzfrei leben</a>
     <p class="preis-klein"><b>So geht es:</b> Klick auf den orangen Knopf, trag deine Daten ein und such dir aus, wie du zahlst: PayPal, Kreditkarte, Klarna oder Vorkasse. Gleich nach der Zahlung wählst du deinen Termin. Deine Unterlagen schickst du mir einfach per E-Mail. Klappt etwas nicht, ruf an: <span class="nw">02223 2959599</span> <span class="nw">(Mo–Fr, 9–17&nbsp;Uhr).</span></p>
@@ -409,6 +399,7 @@ sup a{color:#0F766E;text-decoration:none}
     <p><b>Du willst vorher kurz mit uns sprechen?</b></p>
     <p>Ruf an, Montag bis Freitag von 9 bis 17&nbsp;Uhr. Wir verstecken uns nicht hinter dem Internet.</p>
     <p><a class="tel" href="tel:+4922232959599" data-tel>📞 02223 2959599</a></p>
+    <p>Du liest das am Abend? <a class="sprung" href="mailto:service@rheumafrei.de?subject=Bitte%20um%20R%C3%BCckruf&amp;body=Bitte%20ruft%20mich%20an.%20Meine%20Telefonnummer%3A%20">Tippe hier und schreib nur deine Telefonnummer dazu.</a> Die E-Mail ist schon fertig. Wir rufen dich zurück.</p>
   </div>
 
   <div class="gruss">
@@ -416,10 +407,10 @@ sup a{color:#0F766E;text-decoration:none}
     <p>Herzliche Grüße<img class="unterschrift" src="/assets/img/unterschrift-andreas-sadlowski.png" alt="Unterschrift Andreas Sadlowski"><b>Andreas Sadlowski</b><br>Königswinter bei Bonn</p>
   </div>
 
-  <p class="ps"><b>P.S.</b> Du willst kein Gespräch. Du willst wieder schmerzfrei leben. Dafür musst du wissen, wo es bei dir anfängt. Genau das finden wir heraus, und danach hast du deinen Plan. Nach 4 Wochen sprechen wir noch einmal, ohne Aufpreis. Bringt dir unser Gespräch nichts, bekommst du deine 67&nbsp;€ zurück. <a data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Hier buchst du deine Analyse für 67&nbsp;€.</a></p>
-  <p class="ps"><b>P.P.S.</b> Harry hörte mit 93: „Chronisch, unheilbar, damit müssen Sie leben.“ Seine Antwort: „Ich nicht.“ Und deine? <a data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Hier wählst du deinen Termin.</a></p>
+  <p class="ps"><b>P.S.</b> Du willst wieder schmerzfrei leben. Dafür musst du wissen, wo es bei dir anfängt. Nach 60 Minuten weißt du es. Und wenn nicht, bekommst du deine 67&nbsp;€ zurück. <a data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Hier buchst du deine Analyse für 67&nbsp;€.</a></p>
+  <p class="ps"><b>P.P.S.</b> Harry hörte mit 93: „Chronisch, unheilbar, damit müssen Sie leben.“ Seine Antwort: „Ich nicht.“ Und deine? <a data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Hier fängst du an.</a></p>
 
-  <p class="quellen" id="quellen">1 Nielen MM u. a.: Specific autoantibodies precede the symptoms of rheumatoid arthritis. Arthritis &amp; Rheumatism 2004;50:380–386.<br>2 Holers VM u. a.: Rheumatoid arthritis and the mucosal origins hypothesis. Nature Reviews Rheumatology 2018;14:542–557.<br>3 Crispe IN: The liver as a lymphoid organ. Annual Review of Immunology 2009;27:147–163.<br>4 Bouta EM u. a.: Targeting lymphatic function as a novel therapeutic intervention for rheumatoid arthritis. Nature Reviews Rheumatology 2018;14:94–106.<br>5 Song H u. a.: Association of stress-related disorders with subsequent autoimmune disease. JAMA 2018;319:2388–2400.<br>6 Koopman FA u. a.: Vagus nerve stimulation inhibits cytokine production and attenuates disease severity in rheumatoid arthritis. PNAS 2016;113:8284–8289.<br>7 Sender R, Milo R: The distribution of cellular turnover in the human body. Nature Medicine 2021;27:45–48.<br>8 Schett G, Gravallese E: Bone erosion in rheumatoid arthritis: mechanisms, diagnosis and treatment. Nature Reviews Rheumatology 2012;8:656–664.<br>9 Zeidler H, Zacher J, Hiepe F (Hrsg.): Interdisziplinäre klinische Rheumatologie. 2. Auflage, Springer 2008. Seiten nach dem Inhaltsverzeichnis: Kapitel 15 bis 17, 23, 24 und 25.<br>Ich bin kein Arzt. Meine Aussagen beruhen auf über 20 Jahren Erfahrung und ersetzen keine ärztliche Behandlung.</p>
+  <p class="quellen" id="quellen">1 Schett G, Gravallese E: Bone erosion in rheumatoid arthritis: mechanisms, diagnosis and treatment. Nature Reviews Rheumatology 2012;8:656–664.<br>2 Nielen MM u. a.: Specific autoantibodies precede the symptoms of rheumatoid arthritis. Arthritis &amp; Rheumatism 2004;50:380–386.<br>3 Holers VM u. a.: Rheumatoid arthritis and the mucosal origins hypothesis. Nature Reviews Rheumatology 2018;14:542–557.<br>4 Song H u. a.: Association of stress-related disorders with subsequent autoimmune disease. JAMA 2018;319:2388–2400.<br>5 Zeidler H, Zacher J, Hiepe F (Hrsg.): Interdisziplinäre klinische Rheumatologie. 2. Auflage, Springer 2008. Seiten nach dem Inhaltsverzeichnis: Kapitel 15 bis 17, 23, 24 und 25.<br>Ich bin kein Arzt. Meine Aussagen beruhen auf über 20 Jahren Erfahrung und ersetzen keine ärztliche Behandlung.</p>
 </div>
 <div class="leiste" id="leiste"><a data-kauf href="https://www.digistore24.com/product/787905?ds24tr=analyse-a">Ja, ich will meinen Plan – 67&nbsp;€</a></div>
 <p class="fuss"><a href="/impressum/">Impressum</a> | <a href="/datenschutz/">Datenschutz</a> | <a href="/agb/">AGB</a></p>
