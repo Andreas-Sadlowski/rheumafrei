@@ -22,6 +22,11 @@
       "source": "/schluss-mit-rheuma",
       "destination": "/programm",
       "permanent": false
+    },
+    {
+      "source": "/analyse-b",
+      "destination": "/analyse",
+      "permanent": false
     }
   ]
 }
