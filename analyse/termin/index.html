@@ -127,7 +127,18 @@ p{margin:0 0 14px}
   function uhr(z){return z.slice(3)==='00'?(+z.slice(0,2))+' Uhr':z+' Uhr';}
   function el(tag,klasse,text){var e=document.createElement(tag);if(klasse)e.className=klasse;if(text!=null)e.textContent=text;return e;}
   function push(o){(window.dataLayer=window.dataLayer||[]).push(o);}
-  function gemerkt(){try{return JSON.parse(localStorage.getItem(SPEICHER)||'null');}catch(e){return null;}}
+  /* Gewaehlten Termin merken: als Cookie fuer rheumafrei.de und www.rheumafrei.de (Digistore leitet nach der Zahlung
+     auf www weiter, die Seite kann aber ohne www aufgerufen sein), dazu im localStorage. Die Danke-Seite liest beides. */
+  function cookie(wert,sekunden){
+    var dom=/(^|\.)rheumafrei\.de$/.test(location.hostname)?'; domain=rheumafrei.de':'';
+    document.cookie=SPEICHER+'='+encodeURIComponent(wert)+dom+'; path=/; max-age='+sekunden+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+  }
+  function merken(o){var s=JSON.stringify(o);try{localStorage.setItem(SPEICHER,s);}catch(e){}try{cookie(s,7*86400);}catch(e){}}
+  function vergessen(){try{localStorage.removeItem(SPEICHER);}catch(e){}try{cookie('',0);}catch(e){}}
+  function gemerkt(){
+    try{var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+SPEICHER+'=([^;]*)'));if(m&&m[1])return JSON.parse(decodeURIComponent(m[1]));}catch(e){}
+    try{return JSON.parse(localStorage.getItem(SPEICHER)||'null');}catch(e){return null;}
+  }
 
   /* Link zur Zahlung, mit Herkunft (herkunft.js) und Nummer der Reservierung */
   function kasse(nummer){
@@ -140,7 +151,7 @@ p{margin:0 0 14px}
   function notweg(text){
     var p=el('p',null,text+' '), a=el('a','knopf','Weiter zur Zahlung (67 €)'), s=el('p','mitte');
     a.href=kasse('');
-    a.addEventListener('click',function(){try{localStorage.removeItem(SPEICHER);}catch(e){}});
+    a.addEventListener('click',vergessen);
     s.appendChild(a);
     return [p,s];
   }
@@ -227,7 +238,7 @@ p{margin:0 0 14px}
       body:JSON.stringify({aktion:'reservieren',tag:wahl.tag,zeit:wahl.zeit,wie:w.value,telefon:tel,herkunft:herkunft,vorher:vorher})})
     .then(function(r){return r.json();}).then(function(a){
       if(a&&a.ok){
-        try{localStorage.setItem(SPEICHER,JSON.stringify({nummer:a.nummer,tag:wahl.tag,zeit:wahl.zeit,wie:w.value,z:Date.now()}));}catch(e){}
+        merken({nummer:a.nummer,tag:wahl.tag,zeit:wahl.zeit,wie:w.value,z:Date.now()});
         push({event:'termin_reserviert'});
         window.location.href=kasse(a.nummer);
         return;

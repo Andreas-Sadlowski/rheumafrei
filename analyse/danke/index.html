@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <script>
-/* Testkauf: Steht im Browser localStorage rf_test = '1', zaehlt diese Seite nichts (kein Tag Manager, kein Google Ads).
-   Den Schalter setzt nur der Betreiber in seinem eigenen Browser. Fuer Kunden aendert sich nichts. */
-var rfTest=false;try{rfTest=localStorage.getItem('rf_test')==='1';}catch(e){}
+/* Testkauf: Steht im Browser das Cookie rf_test=1 (oder localStorage rf_test = '1'), zaehlt diese Seite nichts
+   (kein Tag Manager, kein Google Ads). Den Schalter setzt nur der Betreiber in seinem eigenen Browser. Fuer Kunden aendert sich nichts. */
+var rfTest=false;try{rfTest=/(?:^|;\s*)rf_test=1(?:;|$)/.test(document.cookie)||localStorage.getItem('rf_test')==='1';}catch(e){}
 </script>
 <!-- Google Tag Manager -->
   <script>if(!window.rfTest)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -133,7 +133,10 @@ li{margin-bottom:8px}
    Dann hier den Termin zeigen und die Google-Terminwahl ausblenden. Ohne gewaehlten Termin bleibt alles wie bisher. */
 (function(){
   try{
-    var t=JSON.parse(localStorage.getItem('rf_termin')||'null');
+    /* Erst das Cookie (gilt fuer rheumafrei.de und www.rheumafrei.de), sonst localStorage */
+    var t=null;
+    try{var m=document.cookie.match(/(?:^|;\s*)rf_termin=([^;]*)/);if(m&&m[1])t=JSON.parse(decodeURIComponent(m[1]));}catch(e){}
+    if(!t)t=JSON.parse(localStorage.getItem('rf_termin')||'null');
     if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(t.tag||'')||!/^\d{2}:\d{2}$/.test(t.zeit||''))return;
     var custom=new URLSearchParams(location.search).get('custom');
     var alter=Date.now()-(t.z||0);
