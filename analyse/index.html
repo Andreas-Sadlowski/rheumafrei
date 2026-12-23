@@ -471,6 +471,8 @@ document.addEventListener('click',function(e){
     gtag('event',name,{send_to:'G-3D9GQ07CRF'});
   }
   f.hidden=false;
+  // Direktlink /analyse#meinung springt gleich zur Frage
+  if(location.hash==='#meinung')window.addEventListener('load',function(){f.scrollIntoView({block:'center',behavior:'instant'});});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();zaehl('meinung_gesehen');}},{threshold:.6});
     io.observe(f);
