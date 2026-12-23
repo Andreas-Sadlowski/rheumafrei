@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>
+/* Test-Schalter wie auf der Danke-Seite: Steht im Browser rf_test=1 (Cookie) oder rf_test = '1' (localStorage),
+   zaehlt eine Reservierung hier nicht fuer Google Ads. Setzt nur der Betreiber in seinem eigenen Browser. */
+var rfTest=false;try{rfTest=/(?:^|;\s*)rf_test=1(?:;|$)/.test(document.cookie)||localStorage.getItem('rf_test')==='1';}catch(e){}
+</script>
 <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -114,6 +119,15 @@ p{margin:0 0 14px}
 </div>
 <p class="fuss"><a href="/impressum">Impressum</a> | <a href="/datenschutz">Datenschutz</a> | <a href="/agb">AGBs</a></p>
 
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-667197452"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+if(!window.rfTest){
+gtag('js',new Date());
+gtag('config','AW-667197452');
+}
+</script>
 <script>
 (function(){
   var API='/api/termin', SPEICHER='rf_termin', ERST_TAGE=5;
@@ -145,6 +159,21 @@ p{margin:0 0 14px}
     return p;
   }
   function push(o){(window.dataLayer=window.dataLayer||[]).push(o);}
+  /* Google Ads „Rheuma-Analyse Termin reserviert“: zählt nur eine fertige Reservierung, nicht den Besuch der Seite
+     (Wunsch Betreiber 22.12.2026). Danach geht es zur Zahlung: sobald beide Meldungen bei Google angekommen sind
+     (meist nach etwa einer halben Sekunde), spätestens nach 2,5 Sekunden. Nicht auf event_callback verlassen: der kommt
+     schon, bevor die Meldungen angekommen sind (gemessen 23.12.2026). */
+  function zaehlen(nummer,weiter){
+    var KENNUNG='lWyXCOWb9NIdEIzAkr4C', start=Date.now();
+    if(window.rfTest)return weiter();
+    try{gtag('event','conversion',{send_to:'AW-667197452/'+KENNUNG,value:1.0,currency:'EUR',transaction_id:nummer});}catch(e){}
+    (function warten(){
+      var da=0;
+      try{da=performance.getEntriesByType('resource').filter(function(r){return r.name.indexOf(KENNUNG)>0;}).length;}catch(e){}
+      if(da>1||Date.now()-start>=2500)return weiter();
+      setTimeout(warten,100);
+    })();
+  }
   /* Gewaehlten Termin merken: als Cookie fuer rheumafrei.de und www.rheumafrei.de (Digistore leitet nach der Zahlung
      auf www weiter, die Seite kann aber ohne www aufgerufen sein), dazu im localStorage. Die Danke-Seite liest beides. */
   function cookie(wert,sekunden){
@@ -259,7 +288,7 @@ p{margin:0 0 14px}
       if(a&&a.ok){
         merken({nummer:a.nummer,tag:wahl.tag,zeit:wahl.zeit,wie:w.value,z:Date.now()});
         push({event:'termin_reserviert'});
-        window.location.href=kasse(a.nummer);
+        zaehlen(a.nummer,function(){window.location.href=kasse(a.nummer);});
         return;
       }
       knopf.disabled=false;knopf.textContent='Weiter zur Zahlung (67 €)';

@@ -167,6 +167,15 @@ if(!window.rfTest){
 gtag('js',new Date());
 gtag('config','AW-667197452');
 gtag('event','conversion',{send_to:'AW-667197452/FxxQCMz_rskdEIzAkr4C',value:67.0,currency:'EUR'});
+/* Zur Sicherheit hier auch "Rheuma-Analyse Termin reserviert" melden, falls die Meldung auf /analyse/termin nicht ankam oder
+   jemand ohne Terminwahl bezahlt hat. Doppelt zaehlt es nicht: gleiche Nummer, und Google Ads zaehlt nur eine pro Klick. */
+gtag('event','conversion',(function(){
+  var o={send_to:'AW-667197452/lWyXCOWb9NIdEIzAkr4C',value:1.0,currency:'EUR'},t=null;
+  try{var m=document.cookie.match(/(?:^|;\s*)rf_termin=([^;]*)/);if(m&&m[1])t=JSON.parse(decodeURIComponent(m[1]));}catch(e){}
+  try{if(!t)t=JSON.parse(localStorage.getItem('rf_termin')||'null');}catch(e){}
+  if(t&&t.nummer)o.transaction_id=String(t.nummer);
+  return o;
+})());
 window.dataLayer.push({event:'analyse_kauf'});
 }
 </script>
