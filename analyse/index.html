@@ -117,16 +117,18 @@ sup a{color:#0F766E;text-decoration:none}
 .leiste{display:none}
 @media(max-width:700px){.leiste{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #D1D5DB;padding:10px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.12);text-align:center}.leiste.an{display:block}.leiste a{display:block;background:#F97316;color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;padding:13px 10px;border-radius:12px}}
 @media(max-width:560px){.gruss{flex-direction:column;align-items:flex-start}}
-.meinung{position:relative;background:#F6FAF9;border:1px solid #D1D5DB;border-radius:14px;padding:20px 20px 16px;margin:46px 0 0}
-.meinung h2{font-size:1.3rem;margin:0 0 6px}
-.meinung p{margin:0 0 12px}
-.meinung textarea{display:block;width:100%;min-height:124px;font:inherit;line-height:1.5;color:inherit;background:#fff;border:1px solid #9CA3AF;border-radius:10px;padding:12px 14px;margin:0 0 12px;resize:vertical}
-.meinung textarea:focus{outline:3px solid #99F6E4;border-color:#0F766E}
-.meinung button{background:#0F766E;color:#fff;border:0;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:700;padding:11px 24px;cursor:pointer}
-.meinung button:hover{background:#115E59}
-.meinung button:disabled{opacity:.6;cursor:default}
-.meinung .klein{margin:12px 0 0}
-.meinung .problem{color:#7F1D1D;margin:12px 0 0}
+.meinung{position:relative;background:#0F766E;color:#fff;text-align:center;margin:92px -18px 0;padding:76px 22px 30px}
+.meinung .ich{position:absolute;top:-60px;left:50%;width:124px;height:124px;margin-left:-62px;border-radius:50%;object-fit:cover;object-position:50% 0;border:5px solid #fff;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.meinung h2{font-size:clamp(2rem,6.4vw,2.7rem);line-height:1.15;margin:0 0 14px}
+.meinung p{font-size:1.3rem;font-weight:600;line-height:1.4;margin:0 0 18px}
+.meinung textarea{display:block;width:100%;max-width:640px;min-height:150px;font:inherit;line-height:1.5;text-align:left;color:#0B1F1C;background:#fff;border:4px solid #FACC15;border-radius:14px;padding:14px 16px;margin:0 auto 16px;resize:vertical}
+.meinung textarea::placeholder{color:#6B7280;opacity:1}
+.meinung textarea:focus{outline:4px solid #FEF08A}
+.meinung button{display:block;width:100%;max-width:640px;background:#FACC15;color:#0B1F1C;border:0;border-radius:14px;font:inherit;font-size:1.3rem;font-weight:700;padding:15px 24px;margin:0 auto;cursor:pointer}
+.meinung button:hover{background:#FDE047}
+.meinung button:disabled{opacity:.7;cursor:default}
+.meinung .klein{color:#fff;font-size:1.05rem;font-weight:400;margin:16px 0 0}
+.meinung .problem{max-width:640px;background:#991B1B;color:#fff;border-radius:12px;font-size:1.05rem;padding:12px 14px;margin:14px auto 0}
 .meinung .falle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .leiste.ruhe{display:none!important}
 </style>
@@ -419,9 +421,10 @@ sup a{color:#0F766E;text-decoration:none}
   <!-- Eine Frage an alle, die bis hier gelesen und nicht gebucht haben (seit 23.12.2026, Text von Andreas freigegeben).
        Antworten ohne Namen: Google-Tabelle "Rheuma-Analyse Termine", Blatt "Meinungen" -->
   <form class="meinung" id="meinung" hidden>
+    <img class="ich" src="/assets/img/andreas-welcome.jpg" alt="Andreas Sadlowski" width="212" height="200" loading="lazy">
     <h2>Du glaubst mir kein Wort, stimmt's?</h2>
     <p><label for="meinungstext">Dann schreib mir, warum. Schimpfen ist erlaubt.</label></p>
-    <textarea id="meinungstext" name="meinungstext" rows="4" maxlength="3000" required></textarea>
+    <textarea id="meinungstext" name="meinungstext" rows="4" maxlength="3000" placeholder="Hier reinschreiben …" required></textarea>
     <input class="falle" type="text" name="webseite" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit">Abschicken</button>
     <p class="problem" role="alert" hidden></p>
@@ -474,7 +477,7 @@ document.addEventListener('click',function(e){
   // Direktlink /analyse#meinung springt gleich zur Frage
   if(location.hash==='#meinung')window.addEventListener('load',function(){f.scrollIntoView({block:'center',behavior:'instant'});});
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();zaehl('meinung_gesehen');}},{threshold:.6});
+    var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();zaehl('meinung_gesehen');}},{threshold:.4});
     io.observe(f);
   }
   // beim Schreiben am Handy verdeckt die Kaufleiste nicht das Feld
@@ -491,8 +494,8 @@ document.addEventListener('click',function(e){
     .then(function(r){return r.json();}).then(function(a){
       if(!a||!a.ok)throw new Error('meinung');
       zaehl('meinung_gesendet');
-      var d=document.createElement('p');d.setAttribute('role','status');d.style.margin='0 0 4px';d.innerHTML='<b>Danke, das ist bei mir angekommen.</b>';
-      f.textContent='';f.appendChild(d);f.scrollIntoView({block:'nearest'});if(leiste)leiste.classList.remove('ruhe');
+      var d=document.createElement('p');d.setAttribute('role','status');d.style.margin='0';d.textContent='Danke, das ist bei mir angekommen.';
+      Array.prototype.slice.call(f.children).forEach(function(k){if(k.className!=='ich')f.removeChild(k);});f.appendChild(d);f.scrollIntoView({block:'nearest'});if(leiste)leiste.classList.remove('ruhe');
     }).catch(function(){
       knopf.disabled=false;knopf.textContent='Abschicken';
       problem.textContent='Das hat gerade nicht geklappt. Bitte tipp noch einmal auf „Abschicken“.';problem.hidden=false;
