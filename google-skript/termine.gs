@@ -16,6 +16,7 @@
  *     und der Kunde bekommt die Einladung von Google Kalender per E-Mail.
  *
  * Tabelle "Rheuma-Analyse Termine" (Google Drive): alle Reservierungen und Zahlungen.
+ * Blatt "Meinungen" darin: Antworten auf die Frage ganz unten auf /analyse (aktion=meinung), ohne Namen.
  * Skripteigenschaft DS_PASSPHRASE: die IPN-Passphrase aus Digistore (trägt der Betreiber selbst ein).
  */
 
@@ -70,6 +71,8 @@ var S = { nummer: 1, angelegt: 2, termin: 3, wie: 4, telefon: 5, status: 6, bis:
 var STATUS = { reserviert: 'reserviert', abgelaufen: 'nicht bezahlt', ersetzt: 'neu gewählt', bezahlt: 'bezahlt',
   pruefen: 'BITTE PRÜFEN', ohne: 'bezahlt ohne Termin', erstattet: 'Geld zurück' };
 
+var MEINUNGEN = { blatt: 'Meinungen', spalten: ['Datum', 'Meinung', 'Notiz'], hoechstens: 2000, zeichen: 3000 };
+
 /* ---------- Web-App ---------- */
 
 function doGet(e) {
@@ -97,6 +100,7 @@ function doPost(e) {
   try {
     var daten = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (daten.aktion === 'reservieren') return json_(reservieren_(daten));
+    if (daten.aktion === 'meinung') return json_(meinung_(daten));
     return json_({ ok: false, fehler: 'aktion' });
   } catch (fehler) {
     console.error('doPost', fehler && fehler.stack || fehler);
@@ -231,6 +235,44 @@ function neueNummer_(zeilen) {
     for (var i = 0; i < 7; i++) n += zeichen.charAt(Math.floor(Math.random() * zeichen.length));
     if (!vorhanden[n]) return n;
   }
+}
+
+/* ---------- Meinungen (Frage ganz unten auf /analyse, seit 23.12.2026) ---------- */
+
+/* Ohne Namen und Kontaktdaten. Die neueste Antwort steht oben. */
+function meinung_(d) {
+  if (String(d.falle || '')) return { ok: true }; // unsichtbares Feld ausgefüllt: ein Programm, kein Mensch
+  var text = String(d.text || '').replace(/\r\n?/g, '\n').trim().slice(0, MEINUNGEN.zeichen);
+  if (text.length < 2) return { ok: false, fehler: 'leer' };
+  var sperre = LockService.getScriptLock();
+  sperre.waitLock(20000);
+  try {
+    var blatt = meinungenBlatt_();
+    if (blatt.getLastRow() > MEINUNGEN.hoechstens) return { ok: false, fehler: 'voll' };
+    blatt.insertRowAfter(1);
+    var zeile = blatt.getRange(2, 1, 1, 3);
+    zeile.setFontWeight('normal').setWrap(true).setVerticalAlignment('top');
+    blatt.getRange(2, 1).setNumberFormat('dd.MM.yyyy HH:mm');
+    // In Anführungszeichen: So liest Google den Text nie als Formel, Zahl oder Datum
+    zeile.setValues([[jetzt_(), '„' + text + '“', d.test === true ? 'TEST' : '']]);
+    return { ok: true };
+  } finally {
+    sperre.releaseLock();
+  }
+}
+
+function meinungenBlatt_() {
+  var mappe = blatt_().getParent();
+  var blatt = mappe.getSheetByName(MEINUNGEN.blatt);
+  if (!blatt) {
+    blatt = mappe.insertSheet(MEINUNGEN.blatt, mappe.getSheets().length);
+    blatt.appendRow(MEINUNGEN.spalten);
+    blatt.setFrozenRows(1);
+    blatt.getRange(1, 1, 1, MEINUNGEN.spalten.length).setFontWeight('bold');
+    blatt.setColumnWidth(1, 125);
+    blatt.setColumnWidth(2, 460);
+  }
+  return blatt;
 }
 
 /* ---------- Digistore-Benachrichtigung (IPN) ---------- */
@@ -416,7 +458,8 @@ function blatt_() {
     mappe.setSpreadsheetTimeZone(EINSTELLUNGEN.zeitzone);
     eig.setProperty('TABELLE_ID', mappe.getId());
   }
-  var blatt = mappe.getSheets()[0];
+  // das erste Blatt, das nicht "Meinungen" heißt (falls jemand die Blätter umsortiert)
+  var blatt = mappe.getSheets().filter(function (b) { return b.getName() !== MEINUNGEN.blatt; })[0];
   if (blatt.getLastRow() === 0) {
     blatt.appendRow(SPALTEN);
     blatt.setFrozenRows(1);

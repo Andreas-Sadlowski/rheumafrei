@@ -117,6 +117,18 @@ sup a{color:#0F766E;text-decoration:none}
 .leiste{display:none}
 @media(max-width:700px){.leiste{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #D1D5DB;padding:10px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.12);text-align:center}.leiste.an{display:block}.leiste a{display:block;background:#F97316;color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;padding:13px 10px;border-radius:12px}}
 @media(max-width:560px){.gruss{flex-direction:column;align-items:flex-start}}
+.meinung{position:relative;background:#F6FAF9;border:1px solid #D1D5DB;border-radius:14px;padding:20px 20px 16px;margin:46px 0 0}
+.meinung h2{font-size:1.3rem;margin:0 0 6px}
+.meinung p{margin:0 0 12px}
+.meinung textarea{display:block;width:100%;min-height:124px;font:inherit;line-height:1.5;color:inherit;background:#fff;border:1px solid #9CA3AF;border-radius:10px;padding:12px 14px;margin:0 0 12px;resize:vertical}
+.meinung textarea:focus{outline:3px solid #99F6E4;border-color:#0F766E}
+.meinung button{background:#0F766E;color:#fff;border:0;border-radius:10px;font:inherit;font-size:1.05rem;font-weight:700;padding:11px 24px;cursor:pointer}
+.meinung button:hover{background:#115E59}
+.meinung button:disabled{opacity:.6;cursor:default}
+.meinung .klein{margin:12px 0 0}
+.meinung .problem{color:#7F1D1D;margin:12px 0 0}
+.meinung .falle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.leiste.ruhe{display:none!important}
 </style>
 </head>
 <body>
@@ -404,6 +416,18 @@ sup a{color:#0F766E;text-decoration:none}
   <p class="ps"><b>P.S.</b> Du willst wieder schmerzfrei leben. Dafür musst du wissen, wo es bei dir anfängt. Nach 60 Minuten weißt du es. Und wenn nicht, bekommst du deine 67&nbsp;€ zurück. <a data-kauf href="/analyse/termin">Hier buchst du deine Analyse für 67&nbsp;€.</a></p>
   <p class="ps"><b>P.P.S.</b> Harry hörte mit 93: „Chronisch, unheilbar, damit müssen Sie leben.“ Seine Antwort: „Ich nicht.“ Und deine? <a data-kauf href="/analyse/termin">Hier fängst du an.</a></p>
 
+  <!-- Eine Frage an alle, die bis hier gelesen und nicht gebucht haben (seit 23.12.2026, Text von Andreas freigegeben).
+       Antworten ohne Namen: Google-Tabelle "Rheuma-Analyse Termine", Blatt "Meinungen" -->
+  <form class="meinung" id="meinung" hidden>
+    <h2>Du glaubst mir kein Wort, stimmt's?</h2>
+    <p><label for="meinungstext">Dann schreib mir, warum. Schimpfen ist erlaubt.</label></p>
+    <textarea id="meinungstext" name="meinungstext" rows="4" maxlength="3000" required></textarea>
+    <input class="falle" type="text" name="webseite" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Abschicken</button>
+    <p class="problem" role="alert" hidden></p>
+    <p class="klein">Ohne Namen. Ich lese alles selbst.</p>
+  </form>
+
   <p class="quellen" id="quellen">1 Schett G, Gravallese E: Bone erosion in rheumatoid arthritis: mechanisms, diagnosis and treatment. Nature Reviews Rheumatology 2012;8:656–664.<br>2 Nielen MM u. a.: Specific autoantibodies precede the symptoms of rheumatoid arthritis. Arthritis &amp; Rheumatism 2004;50:380–386.<br>3 Holers VM u. a.: Rheumatoid arthritis and the mucosal origins hypothesis. Nature Reviews Rheumatology 2018;14:542–557.<br>4 Song H u. a.: Association of stress-related disorders with subsequent autoimmune disease. JAMA 2018;319:2388–2400.<br>5 Zeidler H, Zacher J, Hiepe F (Hrsg.): Interdisziplinäre klinische Rheumatologie. 2. Auflage, Springer 2008. Seiten nach dem Inhaltsverzeichnis: Kapitel 15 bis 17, 23, 24 und 25.<br>Ich bin kein Arzt. Meine Aussagen beruhen auf über 20 Jahren Erfahrung und ersetzen keine ärztliche Behandlung.</p>
 </div>
 <div class="leiste" id="leiste"><a data-kauf href="/analyse/termin">Ja, ich will meinen Plan – 67&nbsp;€</a></div>
@@ -434,6 +458,44 @@ document.addEventListener('click',function(e){
   var l=document.getElementById('leiste'),b=document.getElementById('buchen'),s=document.getElementById('analyse-start');if(!l||!b||!s)return;
   function p(){var r=b.getBoundingClientRect();var imBild=r.top<window.innerHeight&&r.bottom>0;var wertDa=s.getBoundingClientRect().top<window.innerHeight*0.5;l.classList.toggle('an',wertDa&&!imBild);}
   window.addEventListener('scroll',p,{passive:true});p();
+})();
+/* Frage ganz unten: schickt die Antwort an /api/termin (aktion "meinung"), von dort in die Google-Tabelle.
+   In Google Analytics steht nur, wie viele die Frage gesehen und beantwortet haben, nie der Text. */
+(function(){
+  var f=document.getElementById('meinung');if(!f||!window.fetch)return;
+  var feld=f.elements.meinungstext,knopf=f.querySelector('button'),problem=f.querySelector('.problem'),leiste=document.getElementById('leiste'),test=false;
+  try{test=/(?:^|;\s*)rf_test=1(?:;|$)/.test(document.cookie)||localStorage.getItem('rf_test')==='1';}catch(e){}
+  function zaehl(name){
+    if(test)return;window.dataLayer=window.dataLayer||[];
+    if(!window.gtag)window.gtag=function(){dataLayer.push(arguments);};
+    gtag('event',name,{send_to:'G-3D9GQ07CRF'});
+  }
+  f.hidden=false;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();zaehl('meinung_gesehen');}},{threshold:.6});
+    io.observe(f);
+  }
+  // beim Schreiben am Handy verdeckt die Kaufleiste nicht das Feld
+  if(leiste){
+    feld.addEventListener('focus',function(){leiste.classList.add('ruhe');});
+    feld.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==feld)leiste.classList.remove('ruhe');},500);});
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var text=feld.value.trim();if(text.length<2){feld.focus();return;}
+    knopf.disabled=true;knopf.textContent='Moment …';problem.hidden=true;
+    fetch('/api/termin',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({aktion:'meinung',text:text,falle:f.elements.webseite.value,test:test})})
+    .then(function(r){return r.json();}).then(function(a){
+      if(!a||!a.ok)throw new Error('meinung');
+      zaehl('meinung_gesendet');
+      var d=document.createElement('p');d.setAttribute('role','status');d.style.margin='0 0 4px';d.innerHTML='<b>Danke, das ist bei mir angekommen.</b>';
+      f.textContent='';f.appendChild(d);f.scrollIntoView({block:'nearest'});if(leiste)leiste.classList.remove('ruhe');
+    }).catch(function(){
+      knopf.disabled=false;knopf.textContent='Abschicken';
+      problem.textContent='Das hat gerade nicht geklappt. Bitte tipp noch einmal auf „Abschicken“.';problem.hidden=false;
+    });
+  });
 })();
 </script>
 <script src="/herkunft.js"></script>

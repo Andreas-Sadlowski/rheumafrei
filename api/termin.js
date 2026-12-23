@@ -3,6 +3,7 @@
 //
 //  GET  /api/termin?aktion=frei   -> freie Zeiten (JSON)
 //  POST /api/termin               <- {aktion:'reservieren', tag, zeit, wie, telefon, herkunft, vorher} als text/plain
+//  POST /api/termin               <- {aktion:'meinung', text, falle, test}: Antwort auf die Frage ganz unten auf /analyse
 //  POST /api/termin?aktion=ipn    <- Digistore-IPN (Formular). Antwort "OK", sonst versucht Digistore es spaeter nochmal.
 //  GET  /api/termin?aktion=ipn    -> "OK" (Digistore prueft die Adresse)
 //
@@ -76,7 +77,16 @@ export default async function handler(req, res) {
           return res.status(400).json({ ok: false, fehler: 'aktion' });
         }
       }
-      if (!daten || daten.aktion !== 'reservieren') return res.status(400).json({ ok: false, fehler: 'aktion' });
+      if (daten && daten.aktion === 'meinung') {
+        daten = {
+          aktion: 'meinung',
+          text: String(daten.text || '').slice(0, 3000),
+          falle: String(daten.falle || '').slice(0, 100),
+          test: daten.test === true,
+        };
+      } else if (!daten || daten.aktion !== 'reservieren') {
+        return res.status(400).json({ ok: false, fehler: 'aktion' });
+      }
       return json(await google(SKRIPT, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
